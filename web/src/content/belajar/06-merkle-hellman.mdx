@@ -1,19 +1,71 @@
 ---
 title: "Kriptosistem Merkle–Hellman"
 order: 6
-summary: "Bagaimana deret superincreasing disamarkan menjadi kunci publik dengan trapdoor (q, r), lalu dipakai untuk enkripsi dan dekripsi."
+summary: "Siklus lengkap keygen, enkripsi, dan dekripsi Merkle–Hellman serta pengubahan teks UTF-8 menjadi blok ciphertext."
 objectives:
-  - "Mengikuti keygen, enkripsi, dan dekripsi Merkle–Hellman langkah demi langkah."
-  - "Memahami syarat q > Σwᵢ dan cara kerja teks UTF-8 menjadi blok."
+  - "Mengikuti keygen, enkripsi, dan dekripsi langkah demi langkah."
+  - "Menjelaskan mengapa q > Σwᵢ wajib dipenuhi agar dekripsi tidak salah."
 refs:
   - "mh1978"
 ---
 
 import { MerkleHellmanStepper } from "../../lab/MerkleHellmanStepper";
 import { TextBlocksLab } from "../../lab/TextBlocksLab";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz06 from "../quiz/06.json";
 
-**Merkle–Hellman** mengubah deret superincreasing privat $W$ menjadi kunci publik $B$ melalui perkalian modular $b_i = r \cdot w_i \bmod q$ `[ref:mh1978]`.
+## Pertanyaan Pemantik
+
+Jika kunci publik $B = (34, 51, 58, 55, 22)$ dibagikan ke siapa saja dan pengirim mengirim ciphertext $C = 147$, bagaimana penerima yang sah bisa memulihkan pesan `10110` secara instan tanpa mencoba seluruh $2^5$ kemungkinan?
+
+## Intuisi Balok
+
+Pengirim menjumlahkan balok-balok kunci publik $B$ di posisi bit `1` (tanpa modulo). Penerima kemudian mengalikan total $C$ dengan $r^{-1} \bmod q$ untuk "membuka lipatan" modulo tadi sehingga kembali ke jumlah balok privat $C' = \sum m_i w_i$ pada deret superincreasing $W$, lalu menyelesaikannya dengan greedy.
+
+## Contoh Angka ($W = (2, 3, 7, 14, 30)$, $q = 61$, $r = 17$)
+
+1. **Kunci publik:** $B = (34, 51, 58, 55, 22)$.
+2. **Enkripsi pesan `10110`:** $C = 34 + 58 + 55 = 147$. (Untuk `01010`: $C = 51 + 55 = 106$.)
+3. **Dekripsi:**
+   - Cari invers modular $r^{-1}$ sehingga $17 \cdot r^{-1} \equiv 1 \pmod{61}$ → $r^{-1} = 18$.
+   - Hitung $C' = 147 \times 18 \bmod 61 = 2646 \bmod 61 = 23$. (Untuk $C = 106$: $106 \times 18 = 1908 \equiv 17 \pmod{61}$.)
+   - Selesaikan $C' = 23$ secara greedy pada $W$: $14 + 7 + 2 = 23$ → **`10110`**.
+
+## Rumus dengan Nilai Nyata
+
+Enkripsi dan dekripsi Merkle–Hellman `[ref:mh1978]`:
+
+$$
+C = \sum_{i=1}^{n} m_i b_i
+$$
+
+$$
+C' = (C \cdot r^{-1}) \bmod q = \sum_{i=1}^{n} m_i w_i
+$$
+
+Syarat $q > \sum w_i$ memastikan $\sum m_i w_i < q$ sehingga nilai modulo $q$ tidak terpotong.
+
+## Coba Sendiri
 
 <MerkleHellmanStepper client:visible />
 
 <TextBlocksLab client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Mengira ciphertext harus lebih kecil daripada q">
+  <p>
+    Pada contoh kita, <code>C = 147 &gt; 61</code> dan tetap didekripsi dengan tepat. Yang wajib
+    lebih kecil dari <code>q</code> adalah jumlah elemen privatnya (<code>Σwᵢ &lt; q</code>), bukan
+    ciphertext publiknya.
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz06} />
+
+## Lanjut
+
+Sistem ini bekerja mulus secara matematis—tetapi mengapa dinyatakan **jebol**? Lihat buktinya di [Bab 07](/belajar/07-mengapa-jebol).

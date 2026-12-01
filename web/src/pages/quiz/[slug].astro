@@ -1,14 +1,49 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { QuizSection } from "../../lab/QuizSection";
+import q01 from "../../content/quiz/01.json";
+import q02 from "../../content/quiz/02.json";
+import q03 from "../../content/quiz/03.json";
+import q04 from "../../content/quiz/04.json";
+import q05 from "../../content/quiz/05.json";
+import q06 from "../../content/quiz/06.json";
+import q07 from "../../content/quiz/07.json";
+import q08 from "../../content/quiz/08.json";
+
+const QUIZZES = {
+  "01-masalah-tas": q01,
+  "02-varian": q02,
+  "03-subset-sum": q03,
+  "04-superincreasing": q04,
+  "05-trapdoor": q05,
+  "06-merkle-hellman": q06,
+  "07-mengapa-jebol": q07,
+  "08-knapsack-ctf": q08,
+} as const;
+
+type QuizSlug = keyof typeof QUIZZES;
 
 export function getStaticPaths() {
-  return [{ params: { slug: "01-masalah-tas" } }];
+  return [
+    "01-masalah-tas",
+    "02-varian",
+    "03-subset-sum",
+    "04-superincreasing",
+    "05-trapdoor",
+    "06-merkle-hellman",
+    "07-mengapa-jebol",
+    "08-knapsack-ctf",
+  ].map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
+const quizData = QUIZZES[slug as QuizSlug];
 ---
 
-<BaseLayout title={`Quiz: ${slug}`}>
-  <h1>Quiz: {slug}</h1>
-  <p>Latihan pemahaman — segera hadir.</p>
+<BaseLayout title={quizData.title}>
+  <h1>{quizData.title}</h1>
+  <p>
+    <a href="/quiz">← Ringkasan progres semua quiz</a>
+  </p>
+  <QuizSection client:visible quizData={quizData} />
 </BaseLayout>

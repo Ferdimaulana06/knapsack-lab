@@ -5,32 +5,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const withBase = (path: string) => `${base}${path}`;
 
 const chapters = [
-  { slug: "01-masalah-tas", title: "01 — Masalah Tas (0/1 Knapsack)", active: true },
-  { slug: "02-varian", title: "02 — Varian dan Model", active: false },
-  { slug: "03-subset-sum", title: "03 — Subset Sum Problem", active: true },
-  { slug: "04-superincreasing", title: "04 — Deret Superincreasing", active: true },
-  { slug: "05-trapdoor", title: "05 — Ide Trapdoor", active: false },
-  { slug: "06-merkle-hellman", title: "06 — Kriptosistem Merkle–Hellman", active: true },
-  { slug: "07-mengapa-jebol", title: "07 — Mengapa Merkle–Hellman Jebol", active: true },
-  { slug: "08-knapsack-ctf", title: "08 — Knapsack di Soal CTF", active: true },
+  { slug: "01-masalah-tas", title: "01 — Masalah Tas (0/1 Knapsack)" },
+  { slug: "02-varian", title: "02 — Varian dan Model" },
+  { slug: "03-subset-sum", title: "03 — Subset Sum Problem" },
+  { slug: "04-superincreasing", title: "04 — Deret Superincreasing" },
+  { slug: "05-trapdoor", title: "05 — Ide Trapdoor" },
+  { slug: "06-merkle-hellman", title: "06 — Kriptosistem Merkle–Hellman" },
+  { slug: "07-mengapa-jebol", title: "07 — Mengapa Merkle–Hellman Jebol" },
+  { slug: "08-knapsack-ctf", title: "08 — Knapsack di Soal CTF" },
 ];
 ---
 
 <BaseLayout title="Daftar Bab Belajar">
   <h1>Materi Belajar Knapsack Lab</h1>
   <p>
-    Pelajari langkah demi langkah dari masalah optimasi dasar hingga kriptanalisis Merkle–Hellman.
+    Pelajari bertahap dari masalah optimasi dasar hingga kriptosistem Merkle–Hellman dan
+    kriptanalisisnya.
   </p>
   <ol>
     {chapters.map((ch) => (
       <li>
-        {ch.active ? (
-          <a href={withBase(`/belajar/${ch.slug}`)}>
-            <strong>{ch.title}</strong> (Tersedia)
-          </a>
-        ) : (
-          <span>{ch.title} — segera hadir</span>
-        )}
+        <a href={withBase(`/belajar/${ch.slug}`)}>
+          <strong>{ch.title}</strong>
+        </a>
       </li>
     ))}
   </ol>

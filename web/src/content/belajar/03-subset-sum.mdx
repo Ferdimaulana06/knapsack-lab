@@ -1,16 +1,68 @@
 ---
 title: "Subset Sum Problem"
 order: 3
-summary: "Mencari himpunan bagian yang jumlahnya tepat sama dengan target S — fondasi enkripsi Merkle–Hellman."
+summary: "Menjumlahkan angka itu mudah (O(n)), tetapi mencari kembali angka pembentuk target S bisa eksponensial — fondasi awal kriptografi knapsack."
 objectives:
-  - "Membedakan Subset Sum dari 0/1 Knapsack umum."
-  - "Membandingkan biaya Brute Force (2ⁿ), DP, dan Meet-in-the-Middle."
+  - "Menghitung Subset Sum secara Brute Force, DP, dan Meet-in-the-Middle."
+  - "Memahami batas makna NP-complete dalam kriptografi."
 refs:
   - "karp1972"
+  - "gj1979"
 ---
 
 import { SubsetSumLab } from "../../lab/SubsetSumLab";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz03 from "../quiz/03.json";
 
-**Subset Sum Problem** adalah kasus khusus Knapsack saat nilai dan bobot sama ($v_i = w_i = a_i$), dengan tujuan mencari subset yang jumlahnya tepat sama dengan target $S$ `[ref:karp1972]`.
+## Pertanyaan Pemantik
+
+Diberikan himpunan angka $\{2, 3, 5, 7\}$ dan target $S = 10$. Menjumlahkan $3 + 7$ hanya butuh satu langkah. Namun, jika himpunan tersebut berisi $100$ bilangan acak besar dan Anda hanya diberi hasil jumlahnya $S$, seberapa sulit menemukan kembali bilangan mana yang dijumlahkan?
+
+## Intuisi Balok
+
+Di 0/1 Knapsack kita mencari nilai tertinggi di bawah batas kapasitas. Di **Subset Sum**, kita tidak peduli nilai tertinggi—kita mencari subset balok yang panjang gabungannya **tepat sama** dengan target $S$.
+
+## Contoh Angka: $\{2, 3, 5, 7\}$, Target $S = 10$
+
+Memeriksa seluruh $2^4 = 16$ kombinasi biner menghasilkan dua solusi tepat:
+
+- Bit `0101` → $3 + 7 = 10$
+- Bit `1110` → $2 + 3 + 5 = 10$
+
+Perhatikan bahwa pada himpunan umum, solusi bisa **lebih dari satu** (tidak unik).
+
+## Rumus dengan Nilai Nyata
+
+Cari vektor biner $m = (m_1, \dots, m_n) \in \{0, 1\}^n$ sehingga:
+
+$$
+\sum_{i=1}^{n} m_i a_i = S
+$$
+
+Subset Sum termasuk persoalan **NP-complete** `[ref:karp1972]` `[ref:gj1979]`. Brute Force memerlukan $2^n$ pemeriksaan, sedangkan **Meet-in-the-Middle (MITM)** membelah himpunan menjadi dua bagian sehingga waktunya turun menjadi sekitar $2^{n/2}$ dengan biaya tabel memori $O(2^{n/2})$.
+
+## Coba Sendiri
+
+Uji himpunan $\{2, 3, 5, 7\}$ dengan target $10$, lalu geser slider $n$ untuk membandingkan pertumbuhan operasi Brute Force ($2^n$) terhadap MITM ($2^{n/2}$).
 
 <SubsetSumLab client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Mengira NP-complete otomatis berarti aman untuk kriptografi">
+  <p>
+    Status NP-complete hanya menyatakan kesulitan pada <strong>kasus terburuk</strong>{" "}
+    <code>[ref:gj1979]</code>. Kriptografi membutuhkan kesulitan kasus rata-rata dan instance yang
+    bebas dari struktur tersembunyi. Jika himpunannya punya pola khusus (seperti superincreasing),
+    persoalan itu langsung selesai dalam O(n).
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz03} />
+
+## Lanjut
+
+Pada [Bab 04](/belajar/04-superincreasing), kita mempelajari kasus khusus Subset Sum yang justru sangat mudah diselesaikan: **deret superincreasing**.

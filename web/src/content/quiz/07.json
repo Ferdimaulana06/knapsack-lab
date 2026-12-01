@@ -1,0 +1,50 @@
+{
+  "chapter": "07-mengapa-jebol",
+  "title": "Cek Pemahaman — Mengapa Merkle–Hellman Jebol",
+  "questions": [
+    {
+      "id": "q7-01-shamir",
+      "question": "Apa yang berhasil dibuktikan oleh Adi Shamir (1982/1984) terhadap Merkle–Hellman versi dasar?",
+      "options": [
+        "Versi dasar dapat dipecahkan dalam waktu polinomial tanpa kunci privat",
+        "Semua masalah Subset Sum mudah diselesaikan",
+        "Kunci publik harus berukuran 5 bit"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shamir menemukan algoritma polinomial yang memulihkan pasangan trapdoor setara (q′, r′) pada versi dasar (satu putaran)."
+    },
+    {
+      "id": "q7-02-equiv",
+      "question": "Apakah penyerang harus menemukan (q, r) asli milik pemilik kunci agar bisa mendekripsi?",
+      "options": [
+        "Ya, harus persis sama",
+        "Tidak, kunci setara (q′, r′) mana pun yang menghasilkan w′ superincreasing dengan Σw′ < q′ juga mendekripsi dengan benar",
+        "Ya, kecuali q bilangan prima"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pada contoh B = (34, 51, 58, 55, 22), terdapat 1.623 kunci setara di q′ < 2000 yang semuanya mendekripsi pesan 5-bit dengan tepat."
+    },
+    {
+      "id": "q7-03-lattice",
+      "question": "Kapan serangan reduksi lattice (Lagarias & Odlyzko) efektif memecahkan Subset Sum?",
+      "options": [
+        "Ketika kepadatan (density) kunci publik rendah",
+        "Hanya ketika n ≤ 5",
+        "Ketika semua elemen kunci bernilai 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Instance Subset Sum berkepadatan rendah dapat direduksi menjadi pencarian vektor pendek pada lattice (LLL)."
+    },
+    {
+      "id": "q7-04-scope",
+      "question": "Manakah pernyataan yang akurat secara ilmiah?",
+      "options": [
+        "Semua kriptosistem knapsack di dunia sudah pasti tidak aman",
+        "Versi dasar Merkle–Hellman dipatahkan Shamir, varian iterasi diserang Brickell, dan instance berkepadatan rendah diserang metode lattice",
+        "Merkle–Hellman aman jika ditulis dengan Extended Euclid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Setiap klaim kelemahan merujuk pada varian/kondisi spesifiknya, dan perbaikan implementasi tidak menyelamatkan kelemahan algoritma dasar."
+    }
+  ]
+}

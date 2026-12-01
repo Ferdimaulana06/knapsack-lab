@@ -392,7 +392,8 @@
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--rule);
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .kl-table th {
@@ -400,6 +401,11 @@
   font-family: var(--font-sans);
   font-weight: 600;
   white-space: normal;
+}
+
+.kl-td-wrap {
+  white-space: normal !important;
+  min-width: 0;
 }
 
 .kl-table-highlight {

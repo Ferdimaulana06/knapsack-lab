@@ -1,8 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { REFERENCES } from "../content/references";
 ---
 
 <BaseLayout title="Referensi">
-  <h1>Referensi</h1>
-  <p>Daftar pustaka dan sumber resmi — segera hadir.</p>
+  <h1>Daftar Referensi</h1>
+  <p>Seluruh klaim sejarah dan keamanan merujuk ke ID sitasi berikut:</p>
+  <div class="kl-table-wrap" role="region" aria-label="Daftar referensi ilmiah">
+    <table class="kl-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Sitasi</th>
+          <th>Dipakai untuk</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {REFERENCES.map((r) => (
+          <tr>
+            <td>{r.id}</td>
+            <td class="kl-td-wrap">{r.citation}</td>
+            <td class="kl-td-wrap">{r.usedFor}</td>
+            <td>{r.status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 </BaseLayout>

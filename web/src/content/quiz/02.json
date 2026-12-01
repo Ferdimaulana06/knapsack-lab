@@ -1,0 +1,42 @@
+{
+  "chapter": "02-varian",
+  "title": "Cek Pemahaman — Varian dan Model Knapsack",
+  "questions": [
+    {
+      "id": "q2-01-bounded",
+      "question": "Apa perbedaan utama Bounded Knapsack dengan 0/1 Knapsack?",
+      "options": [
+        "Barang boleh diambil berulang hingga batas stok bᵢ",
+        "Barang boleh diambil tak terbatas",
+        "Tidak ada batas kapasitas W"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada Bounded Knapsack, variabel keputusan memenuhi 0 ≤ xᵢ ≤ bᵢ dengan xᵢ bilangan bulat."
+    },
+    {
+      "id": "q2-02-unbounded",
+      "question": "Pada contoh Unbounded Knapsack (W = 10; (3,5), (5,7)), kombinasi mana yang optimal?",
+      "options": ["x = (0, 2) → nilai 14", "x = (3, 0) → nilai 15", "x = (1, 1) → nilai 12"],
+      "correctIndex": 1,
+      "explanation": "Mengambil barang pertama 3 kali memakai bobot 9 ≤ 10 dan menghasilkan nilai 3 × 5 = 15."
+    },
+    {
+      "id": "q2-03-subsetsum",
+      "question": "Bagaimana Subset Sum Problem dipandang sebagai kasus khusus Knapsack?",
+      "options": [
+        "Saat nilai sama dengan bobot (vᵢ = wᵢ = aᵢ) dan kita mencari jumlah tepat sama dengan target S",
+        "Saat semua bobot bernilai 0",
+        "Saat kapasitas W tak hingga"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subset Sum adalah kasus khusus dengan vᵢ = wᵢ = aᵢ yang menuntut Σ aᵢxᵢ = S secara tepat."
+    },
+    {
+      "id": "q2-04-crypto",
+      "question": "Model mana yang menjadi dasar langsung enkripsi Merkle–Hellman?",
+      "options": ["Unbounded Knapsack", "Subset Sum Problem", "Cutting Stock Problem"],
+      "correctIndex": 1,
+      "explanation": "Enkripsi Merkle–Hellman menjumlahkan elemen kunci publik berdasarkan bit pesan biner, yang merupakan instance Subset Sum."
+    }
+  ]
+}

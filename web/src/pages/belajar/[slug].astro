@@ -1,16 +1,20 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import * as Chapter01 from "../../content/belajar/01-masalah-tas.mdx";
+import * as Chapter02 from "../../content/belajar/02-varian.mdx";
 import * as Chapter03 from "../../content/belajar/03-subset-sum.mdx";
 import * as Chapter04 from "../../content/belajar/04-superincreasing.mdx";
+import * as Chapter05 from "../../content/belajar/05-trapdoor.mdx";
 import * as Chapter06 from "../../content/belajar/06-merkle-hellman.mdx";
 import * as Chapter07 from "../../content/belajar/07-mengapa-jebol.mdx";
 import * as Chapter08 from "../../content/belajar/08-knapsack-ctf.mdx";
 
 const CHAPTERS = {
   "01-masalah-tas": Chapter01,
+  "02-varian": Chapter02,
   "03-subset-sum": Chapter03,
   "04-superincreasing": Chapter04,
+  "05-trapdoor": Chapter05,
   "06-merkle-hellman": Chapter06,
   "07-mengapa-jebol": Chapter07,
   "08-knapsack-ctf": Chapter08,
@@ -20,20 +24,22 @@ type ChapterSlug = keyof typeof CHAPTERS;
 
 export function getStaticPaths() {
   return [
-    { params: { slug: "01-masalah-tas" } },
-    { params: { slug: "03-subset-sum" } },
-    { params: { slug: "04-superincreasing" } },
-    { params: { slug: "06-merkle-hellman" } },
-    { params: { slug: "07-mengapa-jebol" } },
-    { params: { slug: "08-knapsack-ctf" } },
-  ];
+    "01-masalah-tas",
+    "02-varian",
+    "03-subset-sum",
+    "04-superincreasing",
+    "05-trapdoor",
+    "06-merkle-hellman",
+    "07-mengapa-jebol",
+    "08-knapsack-ctf",
+  ].map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
 const chapter = CHAPTERS[slug as ChapterSlug];
 ---
 
-<BaseLayout title={chapter.frontmatter.title}>
+<BaseLayout title={chapter.frontmatter.title} description={chapter.frontmatter.summary}>
   <article>
     <h1>{chapter.frontmatter.title}</h1>
     <chapter.default />

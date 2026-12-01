@@ -26,6 +26,17 @@
       "options": ["20 operasi", "400 operasi", "1.048.576 operasi (2²⁰)"],
       "correctIndex": 0,
       "explanation": "Greedy memeriksa setiap elemen tepat satu kali dari indeks n−1 turun ke 0, sehingga jumlah operasinya linear O(n) = 20, bukan eksponensial 2ⁿ."
+    },
+    {
+      "id": "q4-non-superincreasing-fail",
+      "question": "Apa yang terjadi jika algoritma greedy dari elemen terbesar dijalankan pada deret non-superincreasing (2, 4, 5, 8) dengan target 9?",
+      "options": [
+        "Menemukan 4 + 5 = 9",
+        "Mengambil 8 lalu berhenti dengan sisa 1 (gagal), padahal solusi 4 + 5 = 9 ada",
+        "Selalu menghasilkan error pembagian nol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Karena deret bukan superincreasing, mengambil elemen terbesar (8) tidak dijamin benar dan justru menyisakan 1 yang tidak bisa dibentuk."
     }
   ]
 }

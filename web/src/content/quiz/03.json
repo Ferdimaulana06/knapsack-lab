@@ -1,0 +1,42 @@
+{
+  "chapter": "03-subset-sum",
+  "title": "Cek Pemahaman — Subset Sum Problem",
+  "questions": [
+    {
+      "id": "q3-01-solutions",
+      "question": "Untuk himpunan [2, 3, 5, 7] dan target S = 10, berapa banyak subset yang cocok?",
+      "options": ["1 solusi ({3, 7})", "2 solusi ({3, 7} dan {2, 3, 5})", "Tidak ada solusi"],
+      "correctIndex": 1,
+      "explanation": "Baik 3 + 7 = 10 (bit 0101) maupun 2 + 3 + 5 = 10 (bit 1110) memenuhi target S = 10."
+    },
+    {
+      "id": "q3-02-asymmetry",
+      "question": "Mengapa Subset Sum menarik sebagai ide awal kriptografi?",
+      "options": [
+        "Menjumlahkan elemen terpilih itu mudah (O(n)), tetapi menebak balik elemen dari jumlahnya bisa mahal (2ⁿ)",
+        "Karena hasilnya selalu bilangan prima",
+        "Karena tidak membutuhkan kunci sama sekali"
+      ],
+      "correctIndex": 0,
+      "explanation": "Arah maju (penjumlahan) hanya butuh n penjumlahan, sedangkan arah balik pada himpunan acak butuh pencarian kombinatorial."
+    },
+    {
+      "id": "q3-03-np",
+      "question": "Apa arti fakta bahwa Subset Sum termasuk NP-complete bagi keamanan kriptosistem?",
+      "options": [
+        "Otomatis menjamin setiap sistem berbasis Subset Sum mustahil dipecahkan",
+        "Hanya mengukur kesulitan kasus terburuk; instance berstruktur khusus tetap bisa mudah dipecahkan",
+        "Berarti tidak ada algoritma apa pun yang bisa menyelesaikannya"
+      ],
+      "correctIndex": 1,
+      "explanation": "NP-completeness adalah sifat kasus terburuk. Kriptografi memerlukan kesulitan kasus rata-rata tanpa struktur yang bocor."
+    },
+    {
+      "id": "q3-04-mitm",
+      "question": "Berapa kompleksitas waktu Meet-in-the-Middle untuk Subset Sum berpanjang n?",
+      "options": ["O(n)", "O(2^(n/2))", "O(2ⁿ)"],
+      "correctIndex": 1,
+      "explanation": "MITM membelah himpunan menjadi dua bagian berukuran n/2, sehingga waktu dan memorinya turun dari 2ⁿ menjadi sekitar 2^(n/2)."
+    }
+  ]
+}

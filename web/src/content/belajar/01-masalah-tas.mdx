@@ -4,13 +4,71 @@ order: 1
 summary: "Memilih kombinasi barang dengan nilai maksimal tanpa melebihi kapasitas tas, serta mengapa heuristik greedy-rasio bisa gagal."
 objectives:
   - "Memahami model 0/1 Knapsack (bobot wᵢ, nilai vᵢ, kapasitas W)."
-  - "Melihat mengapa greedy-rasio hanya heuristik pada 0/1 Knapsack."
+  - "Membedakan solusi optimal (Brute Force / DP) dari heuristik greedy-rasio."
 refs:
   - "cacchiani2022"
 ---
 
 import { Knapsack01Lab } from "../../lab/Knapsack01Lab";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz01 from "../quiz/01.json";
 
-Pada persoalan **0/1 Knapsack**, setiap barang hanya bisa dipilih sekali ($x_i = 1$) atau tidak dipilih ($x_i = 0$) dengan kendala $\sum w_i x_i \le W$ `[ref:cacchiani2022]`. Contoh kargo: kapasitas $W = 10$, barang B (4 kg, 40) + D (3 kg, 50) menghasilkan nilai optimal $90$.
+## Pertanyaan Pemantik
+
+Bayangkan Anda harus memuat barang ke sebuah kargo berkapasitas maksimal $W = 10\text{ kg}$. Setiap barang punya bobot dan nilai keuntungan. Jika Anda hanya mengambil barang yang paling mahal atau paling ringan terlebih dahulu, apakah total keuntungannya pasti maksimal?
+
+## Intuisi Balok
+
+Anggap kapasitas tas $W$ sebagai penggaris sepanjang $10$ satuan, dan setiap barang sebagai balok sepanjang bobot $w_i$ yang membawa label nilai $v_i$. Memilih kombinasi barang berarti menyusun balok-balok ke dalam penggaris tanpa melebihi batas $W$, sambil memaksimalkan jumlah nilai pada balok yang masuk `[ref:cacchiani2022]`.
+
+## Contoh Angka: Kargo ($W = 10\text{ kg}$)
+
+Misalkan tersedia empat barang: A $(5, 10)$, B $(4, 40)$, C $(6, 30)$, dan D $(3, 50)$.
+
+Dari seluruh $2^4 = 16$ kemungkinan pilihan $x_i \in \{0, 1\}$, kombinasi yang memenuhi kapasitas $W \le 10$ antara lain:
+
+- **B + D**: bobot $4 + 3 = 7\text{ kg}$, nilai $40 + 50 = 90$ **(optimum)**
+- **C + D**: bobot $6 + 3 = 9\text{ kg}$, nilai $30 + 50 = 80$
+- **B + C**: bobot $4 + 6 = 10\text{ kg}$, nilai $40 + 30 = 70$
+- **A + D**: bobot $5 + 3 = 8\text{ kg}$, nilai $10 + 50 = 60$
+- **A + B**: bobot $5 + 4 = 9\text{ kg}$, nilai $10 + 40 = 50$ (sering terlewat bila hanya mendaftar sebagian kombinasi)
+
+Contoh lain pada _smart card_ berkapasitas $7\text{ KB}$ dengan modul AES $(3, 4)$, SHA-256 $(4, 5)$, dan RSA $(5, 6)$: solusi optimalnya adalah memasang AES + SHA-256 ($x = (1, 1, 0)$) dengan total $7\text{ KB}$ dan skor keamanan $9$.
+
+## Rumus dengan Nilai Nyata
+
+Model matematis **0/1 Knapsack** untuk $n$ barang (catatan: di bab optimasi ini, $W$ berarti kapasitas wadah; pada bab kriptografi nanti, $W$ dipakai untuk deret kunci privat) `[ref:cacchiani2022]`:
+
+$$
+\max \sum_{i=1}^{n} v_i x_i
+$$
+
+Dengan kendala $\sum_{i=1}^{n} w_i x_i \le W$ dan $x_i \in \{0, 1\}$.
+
+Pada contoh kargo: $x = (0, 1, 0, 1)$ menghasilkan $40(1) + 50(1) = 90$ dengan bobot $4(1) + 3(1) = 7 \le 10$.
+
+## Coba Sendiri
+
+Jalankan preset kargo di bawah, lalu tekan **Contoh Tandingan Greedy-Rasio** untuk membuktikan bahwa memilih rasio $v_i / w_i$ tertinggi bukan jaminan optimum.
 
 <Knapsack01Lab client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Mengira greedy berdasarkan rasio vᵢ/wᵢ selalu optimal">
+  <p>
+    Greedy-rasio hanya merupakan <strong>heuristik</strong> pada 0/1 Knapsack. Pada barang{" "}
+    <code>(6, 60)</code>, <code>(5, 45)</code>, <code>(5, 45)</code> dengan kapasitas{" "}
+    <code>10</code>, rasio tertinggi ada di barang pertama (10,0), tetapi memilihnya hanya memberi
+    nilai <code>60</code>—kalah dari kombinasi dua barang sisanya (<code>90</code>).
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz01} />
+
+## Lanjut
+
+Pada bab berikutnya ([Bab 02](/belajar/02-varian)), kita melihat varian saat barang boleh diambil lebih dari satu kali, serta bagaimana **Subset Sum** muncul sebagai kasus khusus.

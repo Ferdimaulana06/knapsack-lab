@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+
+const modules = [
+  {
+    slug: "knapsack01",
+    name: "knapsack01.py",
+    desc: "Brute Force, Dynamic Programming, dan heuristik greedy-rasio.",
+  },
+  { slug: "subset_sum", name: "subset_sum.py", desc: "Brute Force, DP, dan Meet-in-the-Middle." },
+  {
+    slug: "superincreasing",
+    name: "superincreasing.py",
+    desc: "Validasi ketat, pembangkit acak secrets, dan solver greedy.",
+  },
+  {
+    slug: "merkle_hellman",
+    name: "merkle_hellman.py",
+    desc: "Validasi kunci, keygen, enkripsi, dan dekripsi Extended Euclid.",
+  },
+  {
+    slug: "attacks",
+    name: "attacks.py",
+    desc: "Brute force, MITM, pencarian kunci setara, dan density.",
+  },
+];
+---
+
+<BaseLayout title="Kode Referensi Python">
+  <h1>Penjelasan Kode Python</h1>
+  <p>
+    Seluruh algoritma di situs ini memiliki implementasi referensi murni (stdlib saja) di folder{" "}
+    <code>python/knapsack_lab/</code> yang menghasilkan kontrak test vector JSON.
+  </p>
+
+  <ul>
+    {modules.map((m) => (
+      <li>
+        <a href={withBase(`/kode/${m.slug}`)}>
+          <strong>{m.name}</strong>
+        </a>{" "}
+        — {m.desc}
+      </li>
+    ))}
+  </ul>
+
+  <h2>Review Kode dari Internet</h2>
+  <p>
+    Pada repo Python awal (
+    <a href="https://github.com/Ferdimaulana06/knapsack-cryptography-lab">
+      knapsack-cryptography-lab
+    </a>
+    ), README mencatat perbandingan dengan repository referensi eksternal yang memakai{" "}
+    <code>click</code> dan <code>rich</code> untuk antarmuka CLI. Sesuai kebijakan lisensi dan
+    keamanan proyek ini, kami tidak menyalin maupun mengeksekusi kode pihak ketiga tersebut di
+    situs, melainkan meringkas temuan konsepnya:
+  </p>
+  <ul>
+    <li>
+      Implementasi edukasi di internet umumnya berfokus pada antarmuka terminal atau contoh
+      parameter kecil, namun sering mencampur I/O dengan logika inti sehingga sulit diuji otomatis.
+    </li>
+    <li>
+      Sebagian skrip demo mencari invers modular secara linear atau tidak memeriksa{" "}
+      <code>q &gt; Σwᵢ</code> secara ketat, yang kini diperbaiki di modul <code>knapsack_lab</code>.
+    </li>
+  </ul>
+</BaseLayout>

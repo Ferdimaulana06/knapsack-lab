@@ -1,0 +1,42 @@
+{
+  "chapter": "05-trapdoor",
+  "title": "Cek Pemahaman — Ide Trapdoor",
+  "questions": [
+    {
+      "id": "q5-01-def",
+      "question": "Apa yang dimaksud dengan trapdoor dalam kriptografi kunci publik?",
+      "options": [
+        "Kata sandi Wi-Fi",
+        "Informasi rahasia yang membuat fungsi satu arah menjadi mudah dibalikkan oleh pemilik kunci",
+        "Algoritma kompresi data"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tanpa trapdoor, membalikkan fungsi tampak sulit; dengan trapdoor (di Merkle–Hellman berupa W, q, r), dekripsi menjadi linear O(n)."
+    },
+    {
+      "id": "q5-02-transform",
+      "question": "Operasi apa yang menyamarkan deret superincreasing W menjadi kunci publik B?",
+      "options": ["bᵢ = r · wᵢ mod q", "bᵢ = wᵢ + 1", "bᵢ = wᵢ²"],
+      "correctIndex": 0,
+      "explanation": "Perkalian modular dengan r terhadap q mengacak urutan besar elemen sehingga B tidak lagi superincreasing."
+    },
+    {
+      "id": "q5-03-inverse",
+      "question": "Syarat apa yang menjamin pengali r memiliki invers modular r⁻¹ terhadap q?",
+      "options": ["r genap", "gcd(r, q) = 1 (relatif prima)", "r > q"],
+      "correctIndex": 1,
+      "explanation": "Invers modular r⁻¹ mod q ada jika dan hanya jika gcd(r, q) = 1 dengan 0 < r < q."
+    },
+    {
+      "id": "q5-04-illusion",
+      "question": "Apakah menyembunyikan sifat superincreasing lewat perkalian modular menjamin kunci publik aman?",
+      "options": [
+        "Ya, pasti aman selamanya",
+        "Tidak; struktur matematis tersembunyinya masih bisa dieksploitasi",
+        "Ya, selama n = 5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shamir (1982/1984) membuktikan bahwa struktur tersembunyi di balik perkalian modular tunggal dapat dipulihkan dalam waktu polinomial."
+    }
+  ]
+}

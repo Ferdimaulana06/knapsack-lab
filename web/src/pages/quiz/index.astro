@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ProgressSummary } from "../../lab/ProgressSummary";
+---
+
+<BaseLayout title="Quiz & Ringkasan Progres">
+  <h1>Quiz Pemahaman Bab 01–08</h1>
+  <p>Pilih bab di bawah untuk menguji pemahaman Anda. Progres disimpan lokal di browser ini.</p>
+  <ProgressSummary client:visible />
+</BaseLayout>

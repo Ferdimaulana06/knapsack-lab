@@ -73,12 +73,15 @@ test("chapter 04 vertical slice: predict -> play -> explore -> quiz -> localStor
   await quizSection.getByRole("button", { name: "2, 3, 6, 12" }).click();
   await quizSection.getByRole("button", { name: /Karena jumlah seluruh elemen/i }).click();
   await quizSection.getByRole("button", { name: "20 operasi" }).click();
+  await quizSection
+    .getByRole("button", { name: /Mengambil 8 lalu berhenti dengan sisa 1/i })
+    .click();
   await quizSection.getByRole("button", { name: /Simpan & Periksa Semua Jawaban/i }).click();
-  await expect(quizSection.getByText(/Progres tersimpan: skor 3\/3/i)).toBeVisible();
+  await expect(quizSection.getByText(/Progres tersimpan: skor 4\/4/i)).toBeVisible();
 
   // Reload and verify localStorage persisted
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.getByText(/Progres tersimpan: skor terakhir 3\/3/i)).toBeVisible();
+  await expect(page.getByText(/Progres tersimpan: skor terakhir 4\/4/i)).toBeVisible();
 
   // Axe scan
   const axe = await new AxeBuilder({ page }).analyze();
@@ -112,6 +115,9 @@ test("chapter 04 survives when localStorage is denied", async ({ page }) => {
   }).toPass({ timeout: 5000 });
   await quizSection.getByRole("button", { name: /Karena jumlah seluruh elemen/i }).click();
   await quizSection.getByRole("button", { name: "20 operasi" }).click();
+  await quizSection
+    .getByRole("button", { name: /Mengambil 8 lalu berhenti dengan sisa 1/i })
+    .click();
   await quizSection.getByRole("button", { name: /Simpan & Periksa Semua Jawaban/i }).click();
   await expect(quizSection.getByText(/penyimpanan lokal tidak tersedia/i)).toBeVisible();
 });

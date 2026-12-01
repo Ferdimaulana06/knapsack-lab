@@ -1,0 +1,66 @@
+---
+title: "Varian dan Model Knapsack"
+order: 2
+summary: "Membedakan 0/1 Knapsack, Bounded Knapsack, Unbounded Knapsack, dan melihat Subset Sum sebagai kasus khusus (vᵢ = wᵢ)."
+objectives:
+  - "Membedakan aturan pengambilan objek pada 0/1, Bounded, dan Unbounded Knapsack."
+  - "Menghubungkan Subset Sum Problem dengan model Knapsack umum."
+refs:
+  - "cacchiani2022"
+---
+
+import { Knapsack01Lab } from "../../lab/Knapsack01Lab";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz02 from "../quiz/02.json";
+
+## Pertanyaan Pemantik
+
+Tidak semua persoalan sumber daya membatasi barang hanya boleh diambil sekali. Bagaimana jika stok kunci tersedia dua buah per jenis, atau lapisan pengacakan boleh diulang berkali-kali selama waktu proses masih cukup?
+
+## Intuisi Balok
+
+Pada **0/1 Knapsack**, tiap balok hanya ada satu buah. Pada **Bounded Knapsack**, Anda punya beberapa salinan balok per jenis (dibatasi stok $b_i$). Pada **Unbounded Knapsack**, stok tiap jenis balok tidak dibatasi selama panjang totalnya masih muat di penggaris kapasitas $W$ `[ref:cacchiani2022]`.
+
+## Contoh Angka
+
+- **Bounded Knapsack ($W = 10$ byte):** jenis 1 $(w_1 = 3, v_1 = 5, b_1 = 2)$, jenis 2 $(w_2 = 4, v_2 = 6, b_2 = 2)$. Solusi optimal adalah $x = (2, 1)$ dengan bobot $3(2) + 4(1) = 10$ dan nilai $5(2) + 6(1) = 16$.
+- **Unbounded Knapsack ($W = 10$ ms):** lapisan 1 $(w_1 = 3, v_1 = 5)$, lapisan 2 $(w_2 = 5, v_2 = 7)$. Solusi optimal adalah $x = (3, 0)$ dengan waktu $3(3) = 9 \le 10$ dan nilai $5(3) = 15$.
+
+## Rumus dengan Nilai Nyata
+
+Ketiga model memiliki fungsi tujuan $\max \sum v_i x_i$ dan kendala $\sum w_i x_i \le W$, tetapi domain $x_i$ berbeda `[ref:cacchiani2022]`:
+
+- **0/1:** $x_i \in \{0, 1\}$
+- **Bounded:** $0 \le x_i \le b_i$, $x_i$ bulat
+- **Unbounded:** $x_i \ge 0$, $x_i$ bulat
+
+Sementara itu, **Subset Sum** menetapkan $v_i = w_i = a_i$ dan menuntut kesamaan tepat:
+
+$$
+\sum_{i=1}^{n} a_i x_i = S, \quad x_i \in \{0, 1\}
+$$
+
+## Coba Sendiri
+
+Gunakan tab **Bounded Knapsack** dan **Unbounded Knapsack** pada simulator di bawah untuk menguji kedua contoh angka di atas.
+
+<Knapsack01Lab client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="perhatikan" title="Hanya Subset Sum yang dipakai langsung di Merkle–Hellman">
+  <p>
+    Meskipun Bounded dan Unbounded penting di optimasi sumber daya, skema Merkle–Hellman menggunakan{" "}
+    <strong>Subset Sum</strong> karena setiap bit pesan bernilai <code>0</code> atau <code>1</code>{" "}
+    untuk menentukan elemen kunci publik mana yang dijumlahkan.
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz02} />
+
+## Lanjut
+
+Mari dalami mengapa **Subset Sum** mudah dihitung maju tetapi mahal dibalik di [Bab 03](/belajar/03-subset-sum).

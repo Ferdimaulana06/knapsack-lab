@@ -1,0 +1,83 @@
+---
+title: "Ide Trapdoor: Mengubah Mudah Menjadi Tampak Acak"
+order: 5
+summary: "Bagaimana deret superincreasing yang mudah diselesaikan disamarkan lewat perkalian modular agar tampak seperti Subset Sum umum."
+objectives:
+  - "Memahami konsep fungsi satu arah dengan pintu jebakan (trapdoor)."
+  - "Menghitung transformasi modular bᵢ = r·wᵢ mod q dan syarat gcd(r, q) = 1."
+refs:
+  - "mh1978"
+  - "shamir1984"
+---
+
+import { BlockRuler } from "../../components/BlockRuler";
+import { PredictPrompt } from "../../components/PredictPrompt";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz05 from "../quiz/05.json";
+
+## Pertanyaan Pemantik
+
+Di Bab 04 kita melihat deret superincreasing sangat mudah dipecahkan—begitu mudahnya sampai tidak bisa langsung dipakai sebagai kunci publik. Bagaimana cara menyembunyikan pola rapi tersebut supaya orang lain melihatnya sebagai deret acak, sementara kita tetap bisa membukanya dalam $O(n)$?
+
+## Intuisi Balok
+
+Bayangkan Anda mengambil balok-balok superincreasing $W = (2, 3, 7, 14, 30)$, mengalikan setiap balok dengan $r = 17$, lalu **melipat** panjangnya setiap kali melewati kelipatan $q = 61$ (operasi modulo $q$). Balok yang tadinya rapi berurutan naik kini terpotong di titik berbeda-beda sehingga tampak acak: $B = (34, 51, 58, 55, 22)$.
+
+<BlockRuler
+  client:visible
+  values={[34n, 51n, 58n, 55n, 22n]}
+  tone="public"
+  labels={["b₁", "b₂", "b₃", "b₄", "b₅"]}
+  caption="Kunci publik B hasil lipat-modulo tampak acak"
+/>
+
+## Contoh Angka
+
+Dengan $W = (2, 3, 7, 14, 30)$, modulus $q = 61$ (lebih besar dari $\sum w_i = 56$), dan pengali $r = 17$ ($\gcd(17, 61) = 1$):
+
+- $b_1 = 17 \times 2 \bmod 61 = 34$
+- $b_2 = 17 \times 3 \bmod 61 = 51$
+- $b_3 = 17 \times 7 \bmod 61 = 119 \bmod 61 = 58$
+- $b_4 = 17 \times 14 \bmod 61 = 238 \bmod 61 = 55$
+- $b_5 = 17 \times 30 \bmod 61 = 510 \bmod 61 = 22$
+
+## Rumus dengan Nilai Nyata
+
+Transformasi trapdoor Merkle–Hellman didefinisikan sebagai `[ref:mh1978]`:
+
+$$
+b_i = (r \cdot w_i) \bmod q
+$$
+
+Dengan syarat $q > \sum_{i=1}^{n} w_i$ dan $\gcd(r, q) = 1$.
+
+Syarat $\gcd(r, q) = 1$ menjamin keberadaan invers modular $r^{-1}$ sehingga $r \cdot r^{-1} \equiv 1 \pmod q$, yang menjadi kunci pembuka trapdoor saat dekripsi.
+
+## Coba Sendiri
+
+<PredictPrompt
+  client:visible
+  question="Jika q = 61 dan r = 17, berapa invers modular r⁻¹ sehingga 17 · r⁻¹ mod 61 = 1?"
+  options={["17", "18", "44"]}
+  answer="18 (karena 17 × 18 = 306 = 5 × 61 + 1)"
+  explanation="Dengan Extended Euclidean Algorithm, kita menemukan r⁻¹ = 18 tanpa perlu mencoba kandidat satu per satu."
+/>
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Mengira deret yang tampak acak berarti bebas struktur">
+  <p>
+    Sekilas $B = (34, 51, 58, 55, 22)$ tidak lagi superincreasing. Namun hubungan linear modular
+    dengan $(q, r)$ masih melekat di dalamnya—dan celah inilah yang dieksploitasi oleh Adi Shamir{" "}
+    <code>[ref:shamir1984]</code>.
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz05} />
+
+## Lanjut
+
+Mari gabungkan keygen, enkripsi, dan dekripsi menjadi satu siklus utuh di [Bab 06](/belajar/06-merkle-hellman).

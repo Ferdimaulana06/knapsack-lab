@@ -1,14 +1,151 @@
 ---
+import { Code } from "astro:components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+interface ModuleDoc {
+  title: string;
+  purpose: string;
+  flow: string;
+  keyFunctions: string[];
+  snippet: string;
+  sampleOutput: string;
+}
+
+const MODULES: Record<string, ModuleDoc> = {
+  knapsack01: {
+    title: "knapsack01.py — 0/1 Knapsack",
+    purpose:
+      "Menyelesaikan 0/1 Knapsack dengan Brute Force, Dynamic Programming, dan membandingkannya dengan heuristik greedy-rasio.",
+    flow: "Validasi bobot/nilai non-negatif → hitung seluruh kombinasi (Brute Force) atau tabel DP → lacak balik semua solusi optimal.",
+    keyFunctions: [
+      "brute_force(items, capacity)",
+      "dp(items, capacity)",
+      "greedy_by_ratio(items, capacity)",
+    ],
+    snippet: `def dp(items, capacity):
+    n = len(items)
+    table = [[0] * (capacity + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        w, v = items[i - 1]
+        for cap in range(capacity + 1):
+            best = table[i - 1][cap]
+            if w <= cap:
+                best = max(best, table[i - 1][cap - w] + v)
+            table[i][cap] = best
+    return table[n][capacity]`,
+    sampleOutput: "Kargo (cap=10) -> {B, D}, bobot=7, nilai=90",
+  },
+  subset_sum: {
+    title: "subset_sum.py — Subset Sum",
+    purpose: "Mencari seluruh himpunan bagian yang jumlahnya tepat sama dengan target S.",
+    flow: "Brute Force memeriksa 2ⁿ kombinasi; DP mengisi tabel keterjangkauan; MITM membelah himpunan menjadi dua bagian O(2^(n/2)).",
+    keyFunctions: [
+      "brute_force(numbers, target)",
+      "dp(numbers, target)",
+      "meet_in_the_middle(numbers, target)",
+    ],
+    snippet: `def meet_in_the_middle(numbers, target):
+    mid = len(numbers) // 2
+    left, right = numbers[:mid], numbers[mid:]
+    # Bangun peta jumlah sisi kiri, lalu cocokkan (target - sum_kanan)`,
+    sampleOutput: "[2, 3, 5, 7], target=10 -> ['0101', '1110'] ({3, 7} dan {2, 3, 5})",
+  },
+  superincreasing: {
+    title: "superincreasing.py — Deret Superincreasing",
+    purpose:
+      "Memvalidasi, membangkitkan (CSPRNG secrets), dan menyelesaikan deret superincreasing secara greedy O(n).",
+    flow: "Cek ketat wᵢ > Σwⱼ → iterasi dari indeks n-1 turun ke 0 → pastikan sisa akhir == 0.",
+    keyFunctions: ["is_superincreasing(seq)", "generate(n, bits)", "solve(seq, target)"],
+    snippet: `def solve(seq, target):
+    remaining = target
+    bits = ["0"] * len(seq)
+    for i in range(len(seq) - 1, -1, -1):
+        if seq[i] <= remaining:
+            bits[i] = "1"
+            remaining -= seq[i]
+    if remaining != 0:
+        raise KnapsackError("INVALID_CIPHERTEXT", "Target tidak dapat dibentuk.")
+    return "".join(bits)`,
+    sampleOutput: "W=[2, 3, 7, 14, 30], S=23 -> '10110'",
+  },
+  merkle_hellman: {
+    title: "merkle_hellman.py — Merkle–Hellman",
+    purpose:
+      "Mengimplementasikan keygen, enkripsi blok, dan dekripsi trapdoor menggunakan Extended Euclid.",
+    flow: "Validasi (W superincreasing, q > Σw, 0 < r < q, gcd(r, q)=1) → B = r·W mod q → enkripsi Σmᵢbᵢ → dekripsi C' = C·r⁻¹ mod q + greedy.",
+    keyFunctions: [
+      "validate_key(W, q, r)",
+      "make_public_key(W, q, r)",
+      "encrypt_block(bits, B)",
+      "decrypt_block(C, W, q, r)",
+    ],
+    snippet: `def decrypt_block(ciphertext, private_key, q, r):
+    validate_key(private_key, q, r)
+    r_inv = mod_inverse(r, q)
+    transformed = (ciphertext * r_inv) % q
+    bits, steps = superincreasing.solve(private_key, transformed)
+    return bits, r_inv, ciphertext * r_inv, transformed, steps`,
+    sampleOutput: "10110 -> C=147 -> r_inv=18 -> C'=23 -> '10110'",
+  },
+  attacks: {
+    title: "attacks.py — Kriptanalisis Edukasi",
+    purpose:
+      "Mendemonstrasikan serangan Brute Force, MITM, pencarian kunci setara, dan perhitungan density.",
+    flow: "Uji kandidat (q′, r′) untuk q′ ∈ (max(B), q_max) dan periksa apakah sorted(w′) superincreasing dengan Σw′ < q′.",
+    keyFunctions: [
+      "brute_force_decrypt(B, C)",
+      "mitm_decrypt(B, C)",
+      "find_equivalent_keys(B, q_max)",
+      "density(B)",
+    ],
+    snippet: `def find_equivalent_keys(public_key, q_max):
+    results = []
+    for q_prime in range(max(public_key) + 1, q_max):
+        for r_prime in range(1, q_prime):
+            if gcd(r_prime, q_prime) == 1:
+                r_inv = mod_inverse(r_prime, q_prime)
+                w_prime = [(r_inv * b) % q_prime for b in public_key]
+                if sum(w_prime) < q_prime and is_superincreasing(sorted(w_prime)):
+                    results.append((q_prime, r_prime, w_prime))
+    return results`,
+    sampleOutput: "find_equivalent_keys([34,51,58,55,22], 2000) -> 1623 pasangan",
+  },
+};
+
 export function getStaticPaths() {
-  return [{ params: { slug: "knapsack01" } }];
+  return ["knapsack01", "subset_sum", "superincreasing", "merkle_hellman", "attacks"].map(
+    (slug) => ({ params: { slug } }),
+  );
 }
 
 const { slug } = Astro.params;
+const mod = MODULES[slug]!;
 ---
 
-<BaseLayout title={`Kode: ${slug}`}>
-  <h1>Kode: {slug}</h1>
-  <p>Penjelasan kode Python dan tinjauan kode — segera hadir.</p>
+<BaseLayout title={mod.title}>
+  <h1>{mod.title}</h1>
+  <p>
+    <strong>Tujuan:</strong> {mod.purpose}
+  </p>
+  <p>
+    <strong>Alur:</strong> {mod.flow}
+  </p>
+  <p>
+    <strong>Fungsi kunci:</strong>{" "}
+    {mod.keyFunctions.map((f, i) => (
+      <>
+        <code>{f}</code>
+        {i < mod.keyFunctions.length - 1 ? ", " : ""}
+      </>
+    ))}
+  </p>
+
+  <h2>Cuplikan Kode</h2>
+  <Code code={mod.snippet} lang="python" />
+
+  <h2>Keluaran Contoh</h2>
+  <p class="mono">{mod.sampleOutput}</p>
+  <p>
+    <a href="/kode">← Kembali ke daftar modul</a>
+  </p>
 </BaseLayout>

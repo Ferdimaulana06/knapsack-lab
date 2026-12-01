@@ -12,7 +12,7 @@ Diperbarui agent di akhir setiap phase.
 | 5 | Irisan vertikal: bab 04 + simulator | selesai | Bab 04 MDX, `SuperincreasingSolver`, `QuizSection`, `localStorage`, ADR 0006 (menunggu tinjauan manusia) |
 | 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | selesai | `Knapsack01Lab`, `SubsetSumLab`, `MerkleHellmanStepper`, `TextBlocksLab` + `/lab` + bab 01/03/06 |
 | 7 | Attack Lab + CTF Sandbox (Worker) | selesai | `attack.worker.ts`, `AttackLab`, `CtfSandbox`, `/lab/attack`, `/lab/ctf`, bab 07/08 |
-| 8 | Konten penuh, Kode, Analisis, Quiz | belum | |
+| 8 | Konten penuh, Kode, Analisis, Quiz | selesai | Bab 01–08 MDX, `/mulai`, `/kode`, `/analisis`, `/quiz` (8 bank soal), `/glosarium`, `/referensi`, `/tentang`, `check-content.mjs` |
 | 9 | Pengerasan dan rilis | belum | |
 | 10 | Opsional: LLL/lattice, Pyodide | belum | |
 

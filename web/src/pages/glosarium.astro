@@ -1,8 +1,78 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+
+const terms = [
+  {
+    term: "0/1 Knapsack",
+    def: "Masalah optimasi memilih barang maksimal satu kali agar nilai total maksimal tanpa melebihi kapasitas W.",
+    link: "/belajar/01-masalah-tas",
+  },
+  {
+    term: "Bounded Knapsack",
+    def: "Varian Knapsack dengan batas stok bᵢ per jenis barang.",
+    link: "/belajar/02-varian",
+  },
+  {
+    term: "Unbounded Knapsack",
+    def: "Varian Knapsack di mana tiap jenis barang boleh diambil berulang tanpa batas stok.",
+    link: "/belajar/02-varian",
+  },
+  {
+    term: "Subset Sum",
+    def: "Mencari himpunan bagian dari sekumpulan bilangan yang jumlahnya tepat sama dengan target S.",
+    link: "/belajar/03-subset-sum",
+  },
+  {
+    term: "Superincreasing",
+    def: "Deret positif di mana setiap elemen lebih besar daripada jumlah seluruh elemen sebelumnya.",
+    link: "/belajar/04-superincreasing",
+  },
+  {
+    term: "Trapdoor",
+    def: "Informasi rahasia (W, q, r) yang membuat masalah yang tampak sulit dapat diselesaikan seketika.",
+    link: "/belajar/05-trapdoor",
+  },
+  {
+    term: "Invers Modular (r⁻¹)",
+    def: "Bilangan yang memenuhi r · r⁻¹ ≡ 1 (mod q), dihitung dengan Extended Euclid.",
+    link: "/belajar/06-merkle-hellman",
+  },
+  {
+    term: "Ciphertext (C)",
+    def: "Hasil penjumlahan elemen kunci publik pada posisi bit pesan bernilai 1.",
+    link: "/belajar/06-merkle-hellman",
+  },
+  {
+    term: "Kunci Setara",
+    def: "Pasangan (q′, r′) berbeda dari kunci asli yang tetap memulihkan deret superincreasing dan mendekripsi pesan dengan benar.",
+    link: "/belajar/07-mengapa-jebol",
+  },
+  {
+    term: "Kepadatan (Density)",
+    def: "Rasio d = n / log₂(max(B)) yang menentukan kerentanan terhadap serangan lattice.",
+    link: "/belajar/07-mengapa-jebol",
+  },
+  {
+    term: "Heuristik",
+    def: "Aturan praktis (mis. greedy-rasio) yang cepat tetapi tidak menjamin solusi optimal.",
+    link: "/belajar/01-masalah-tas",
+  },
+];
 ---
 
 <BaseLayout title="Glosarium">
-  <h1>Glosarium</h1>
-  <p>Daftar istilah kriptografi dan optimasi knapsack — segera hadir.</p>
+  <h1>Glosarium Istilah</h1>
+  <dl>
+    {terms.map((item) => (
+      <>
+        <dt>
+          <strong>{item.term}</strong> — <a href={withBase(item.link)}>Lihat bab</a>
+        </dt>
+        <dd>{item.def}</dd>
+      </>
+    ))}
+  </dl>
 </BaseLayout>

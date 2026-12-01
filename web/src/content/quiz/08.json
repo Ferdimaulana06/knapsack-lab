@@ -1,0 +1,50 @@
+{
+  "chapter": "08-knapsack-ctf",
+  "title": "Cek Pemahaman — Knapsack di Soal CTF",
+  "questions": [
+    {
+      "id": "q8-01-method",
+      "question": "Untuk kunci publik berpanjang n = 30 pada soal CTF, metode mana yang paling tepat di browser?",
+      "options": [
+        "Brute Force (2³⁰ terlalu besar)",
+        "Meet-in-the-Middle (2¹⁵ per sisi)",
+        "Greedy langsung pada kunci publik"
+      ],
+      "correctIndex": 1,
+      "explanation": "Meet-in-the-Middle hanya memeriksa ~2¹⁵ = 32.768 kombinasi per sisi, jauh lebih ringan daripada 2³⁰ ≈ 10⁹."
+    },
+    {
+      "id": "q8-02-verify",
+      "question": "Bagaimana cara memverifikasi bahwa kandidat bit m yang ditemukan benar-benar cocok dengan soal CTF?",
+      "options": [
+        "Menghitung panjang stringnya saja",
+        "Mengenkripsi ulang m dengan kunci publik B dan memastikan Σmᵢbᵢ = C",
+        "Mengubah bit secara acak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Verifikasi selalu dilakukan dengan menghitung kembali Σmᵢbᵢ dan membandingkannya dengan ciphertext C."
+    },
+    {
+      "id": "q8-03-lattice",
+      "question": "Jika soal CTF memberi n = 100 dengan bobot ratusan bit dan kepadatan rendah, alat apa yang lazim dipakai?",
+      "options": [
+        "Reduksi basis lattice (algoritma LLL)",
+        "Brute Force 2¹⁰⁰",
+        "Pencarian q′ satu per satu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Untuk n besar berkepadatan rendah, LLL (Lagarias–Odlyzko) menyelesaikan masalah dalam waktu praktis."
+    },
+    {
+      "id": "q8-04-limits",
+      "question": "Mengapa CTF Sandbox membatasi panjang input angka (≤ 512 digit) dan jumlah elemen (≤ 128)?",
+      "options": [
+        "Mencegah pembekuan tab / DoS sisi klien pada browser pengunjung",
+        "Karena BigInt tidak mendukung angka lebih dari 512 digit",
+        "Supaya ciphertext selalu nol"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pembatasan masukan dan anggaran langkah Worker menjaga perangkat audiens tetap responsif."
+    }
+  ]
+}

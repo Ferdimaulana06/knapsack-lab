@@ -1,0 +1,42 @@
+{
+  "chapter": "06-merkle-hellman",
+  "title": "Cek Pemahaman — Kriptosistem Merkle–Hellman",
+  "questions": [
+    {
+      "id": "q6-01-enc",
+      "question": "Dengan B = (34, 51, 58, 55, 22), berapakah ciphertext untuk pesan 10110?",
+      "options": ["106", "147", "23"],
+      "correctIndex": 1,
+      "explanation": "Bit 1 berada di posisi 1, 3, dan 4: C = 34 + 58 + 55 = 147."
+    },
+    {
+      "id": "q6-02-q-cond",
+      "question": "Mengapa modulus q wajib lebih besar dari Σwᵢ?",
+      "options": [
+        "Agar C′ = C·r⁻¹ mod q sama persis dengan Σmᵢwᵢ tanpa terbungkus modulo q",
+        "Agar ciphertext selalu lebih kecil dari q",
+        "Agar r = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Karena Σmᵢwᵢ ≤ Σwᵢ < q, hasil mod q tidak kehilangan kelipatan q dan bisa diselesaikan oleh greedy pada W."
+    },
+    {
+      "id": "q6-03-dec",
+      "question": "Jika q = 61, r = 17 (r⁻¹ = 18), dan C = 147, berapakah C′ = C·r⁻¹ mod q?",
+      "options": ["17", "23", "34"],
+      "correctIndex": 1,
+      "explanation": "147 × 18 = 2646, dan 2646 mod 61 = 23."
+    },
+    {
+      "id": "q6-04-determinism",
+      "question": "Apa konsekuensi mengenkripsi teks panjang blok demi blok tanpa mode operasi acak?",
+      "options": [
+        "Blok bit yang identik selalu menghasilkan ciphertext yang sama (deterministik)",
+        "Pesan tidak bisa didekripsi",
+        "Ukuran teks menyusut"
+      ],
+      "correctIndex": 0,
+      "explanation": "Enkripsi deterministik membocorkan kesamaan blok plaintext dan tidak memiliki autentikasi pesan."
+    }
+  ]
+}

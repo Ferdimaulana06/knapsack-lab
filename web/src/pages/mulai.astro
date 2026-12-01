@@ -1,8 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { MulaiFlow } from "../lab/MulaiFlow";
 ---
 
 <BaseLayout title="Mulai 5 Menit">
-  <h1>Mulai 5 Menit</h1>
-  <p>Jalur pengenalan cepat untuk audiens presentasi — segera hadir.</p>
+  <h1>Mulai dalam 5 Menit</h1>
+  <p>
+    Ikuti 6 langkah singkat ini di HP Anda untuk memahami inti Knapsack, Merkle–Hellman, dan alasan
+    kelemahannya.
+  </p>
+  <MulaiFlow client:visible />
 </BaseLayout>

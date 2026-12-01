@@ -3,6 +3,99 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Analisis Kelemahan">
-  <h1>Analisis Kelemahan</h1>
-  <p>Pemisahan kelemahan implementasi dan kelemahan algoritma Merkle–Hellman — segera hadir.</p>
+  <h1>Analisis Kelemahan: Implementasi vs Algoritma</h1>
+  <p>
+    Agar tidak mencampuradukkan bug kode dengan kelemahan matematika, analisis dibagi menjadi dua
+    kelompok terpisah.
+  </p>
+
+  <h2>A. Kelemahan Implementasi (Kode Demo Sederhana)</h2>
+  <ul>
+    <li>
+      <strong>Pencarian eksponensial 2ⁿ:</strong> brute force pada <code>knapsack_01.py</code> dan{" "}
+      <code>subset_sum.py</code> lambat ketika <code>n</code> membesar.
+    </li>
+    <li>
+      <strong>Validasi &amp; data statis:</strong> skrip awal menaruh data langsung di kode sumber
+      dan hanya mengambil satu solusi optimal pertama bila terjadi seri.
+    </li>
+    <li>
+      <strong>Invers modular naif:</strong> pencarian satu per satu <code>range(1, q)</code> tidak
+      efisien untuk modulus besar dibanding Extended Euclidean Algorithm.
+    </li>
+    <li>
+      <strong>Blok 5-bit deterministik &amp; tanpa autentikasi:</strong> ruang pesan 5-bit hanya 32
+      kemungkinan, blok identik menghasilkan ciphertext identik, dan tidak ada MAC/tanda tangan.
+    </li>
+    <li>
+      <strong>Kunci privat terbuka (hanya untuk demo):</strong> parameter kunci dicetak ke layar
+      untuk tujuan pengajaran, tidak layak untuk produksi.
+    </li>
+  </ul>
+
+  <h2>B. Kelemahan Algoritma Merkle–Hellman (Matematika)</h2>
+  <p>
+    Walaupun seluruh kelemahan implementasi di atas diperbaiki (validasi ketat, Extended Euclid,
+    CSPRNG), <strong>konstruksi Merkle–Hellman dasar tetap tidak aman</strong>:
+  </p>
+  <ul>
+    <li>
+      <strong>Struktur tersembunyi → kunci setara:</strong> Adi Shamir membuktikan versi dasar (satu
+      putaran) dapat dipecahkan dalam waktu polinomial tanpa mengetahui kunci privat asli
+      [ref:shamir1982] [ref:shamir1984].
+    </li>
+    <li>
+      <strong>Kepadatan rendah → serangan lattice:</strong> Lagarias &amp; Odlyzko menunjukkan bahwa
+      Subset Sum berkepadatan rendah dapat diselesaikan lewat reduksi basis lattice (LLL)
+      [ref:lo1985].
+    </li>
+    <li>
+      <strong>Varian iterasi:</strong> Ernest Brickell memperluas serangan terhadap skema knapsack
+      iterasi bertingkat [ref:brickell1985].
+    </li>
+    <li>
+      <strong>Pembanding modern:</strong> kriptografi kunci publik modern (RSA, ECC, ML-KEM)
+      bertumpu pada masalah aljabar/lattice yang teruji pada kasus rata-rata dengan autentikasi.
+    </li>
+  </ul>
+
+  <h2>Ringkasan untuk Slide Presentasi</h2>
+  <div class="kl-table-wrap" role="region" aria-label="Tabel ringkasan analisis kelemahan">
+    <table class="kl-table">
+      <thead>
+        <tr>
+          <th>Kelompok</th>
+          <th>Temuan</th>
+          <th>Dampak</th>
+          <th>Perbaikan / Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Implementasi</td>
+          <td>Brute force 2ⁿ &amp; invers naif</td>
+          <td>Lambat untuk n/q besar</td>
+          <td>DP/MITM + Extended Euclid</td>
+        </tr>
+        <tr>
+          <td>Implementasi</td>
+          <td>Blok 5-bit deterministik</td>
+          <td>Ruang pesan 32, pola bocor</td>
+          <td>Tidak ada di demo dasar</td>
+        </tr>
+        <tr>
+          <td>Algoritma</td>
+          <td>Kunci setara (Shamir)</td>
+          <td>Pecah dalam waktu polinomial</td>
+          <td>Cacat desain dasar [ref:shamir1984]</td>
+        </tr>
+        <tr>
+          <td>Algoritma</td>
+          <td>Kepadatan rendah (LLL)</td>
+          <td>Pecah untuk n besar</td>
+          <td>Cacat matematis [ref:lo1985]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </BaseLayout>

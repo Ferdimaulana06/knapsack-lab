@@ -1,17 +1,65 @@
 ---
 title: "Mengapa Merkle–Hellman Jebol"
 order: 7
-summary: "Dari brute force dan MITM hingga pencarian kunci setara (ide Shamir) serta konsep serangan lattice."
+summary: "Membongkar kunci publik contoh lewat brute force, Meet-in-the-Middle, pencarian 1.623 kunci setara (ide Shamir), dan konsep serangan lattice."
 objectives:
-  - "Membongkar ciphertext contoh tanpa kunci privat."
-  - "Memahami mengapa kunci publik masih menyimpan struktur tersembunyi."
+  - "Membedakan kelemahan implementasi dari kelemahan algoritma Merkle–Hellman."
+  - "Melihat langsung bahwa kunci setara mendekripsi pesan tanpa kunci privat asli."
 refs:
+  - "shamir1982"
   - "shamir1984"
   - "lo1985"
+  - "brickell1985"
 ---
 
 import { AttackLab } from "../../lab/AttackLab";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz07 from "../quiz/07.json";
 
-Meskipun kunci publik tampak acak, struktur superincreasing di baliknya dapat ditemukan kembali lewat kunci setara `[ref:shamir1984]` maupun reduksi lattice pada kepadatan rendah `[ref:lo1985]`.
+## Pertanyaan Pemantik
+
+Jika Anda hanya diberi kunci publik $B = (34, 51, 58, 55, 22)$ dan ciphertext $C = 147$ tanpa mengetahui $W$, $q$, maupun $r$, apakah Anda tetap bisa memulihkan pesan aslinya—bahkan membuat "kunci privat tiruan" yang sama ampuhnya?
+
+## Intuisi Balok
+
+Kunci publik $B$ tampak acak, tetapi ia masih menyimpan hubungan rasio terhadap $q$ dan $r$. Penyerang tidak perlu menemukan pasangan $(q, r)$ asli: pasangan $(q', r')$ mana pun yang "melipat balik" $B$ menjadi deret $w'$ yang superincreasing dengan $\sum w'_i < q'$ sudah cukup untuk mendekripsi seluruh pesan.
+
+## Contoh Angka
+
+Untuk $B = (34, 51, 58, 55, 22)$ pada batas $q' < 2000$, terdapat **1.623 pasangan kunci setara** $(q', r', w')$—termasuk kunci asli $(61, 17)$—dan setiap pasangan tersebut mendekripsi ke-32 pesan 5-bit dengan tepat.
+
+## Rumus dengan Nilai Nyata
+
+Kepadatan (_density_) kunci publik mengukur rasio jumlah bit pesan terhadap besar elemen kunci `[ref:lo1985]`:
+
+$$
+d = \frac{n}{\log_2(\max_i b_i)}
+$$
+
+Untuk $B$ contoh ($n = 5$, $\max b_i = 58$), $d = 5 / \log_2(58) \approx 0{,}853$. Pada kunci berkerapatan rendah, reduksi basis _lattice_ (LLL) memecahkan Subset Sum dalam praktik `[ref:lo1985]`. Sementara itu, Adi Shamir membuktikan bahwa versi dasar (satu putaran) dapat dipecahkan dalam waktu polinomial `[ref:shamir1982]` `[ref:shamir1984]`, dan Ernest Brickell memperluas serangan ke varian iterasi `[ref:brickell1985]`.
+
+## Coba Sendiri
+
+Jalankan seluruh tahap serangan di Web Worker pada Attack Lab berikut—mulai dari tebak manual, Brute Force, MITM, hingga menemukan 1.623 kunci setara.
 
 <AttackLab client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Menyamaratakan: 'semua sistem knapsack pasti jebol'">
+  <p>
+    Yang terbukti dipatahkan oleh Shamir adalah <strong>Merkle–Hellman versi dasar</strong>{" "}
+    <code>[ref:shamir1984]</code>, sedangkan varian iterasi diserang Brickell{" "}
+    <code>[ref:brickell1985]</code> dan instance berkepadatan rendah diserang metode lattice{" "}
+    <code>[ref:lo1985]</code>. Klaim harus selalu spesifik pada konstruksi dan syaratnya.
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz07} />
+
+## Lanjut
+
+Pada bab terakhir ([Bab 08](/belajar/08-knapsack-ctf)), kita mempraktikkan cara memilih metode serangan untuk soal-soal CTF berbasis knapsack.

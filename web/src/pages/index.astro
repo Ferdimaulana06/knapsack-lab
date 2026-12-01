@@ -1,10 +1,41 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { BlockRuler } from "../components/BlockRuler";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
 ---
 
 <BaseLayout title="Beranda">
   <h1>Knapsack Lab</h1>
   <p>
-    Materi interaktif Knapsack Problem, Subset Sum, dan Merkle–Hellman Cryptosystem — segera hadir.
+    Ambil deret <code>&#123;2, 3, 7, 14, 30&#125;</code>. Dari deret itu, mencari angka yang
+    jumlahnya <code>23</code> hanya butuh 5 langkah. Ketika disamarkan dengan{" "}
+    <code>q = 61, r = 17</code>, deretnya berubah menjadi{" "}
+    <code>&#123;34, 51, 58, 55, 22&#125;</code>—tampak acak, tetapi tetap menyimpan struktur yang
+    bisa dibongkar.
   </p>
+
+  <BlockRuler
+    values={[2n, 3n, 7n, 14n, 30n]}
+    tone="private"
+    target={23n}
+    labels={["w₁", "w₂", "w₃", "w₄", "w₅"]}
+    caption="Deret superincreasing privat terhadap target 23"
+  />
+
+  <div class="kl-actions-row">
+    <a class="kl-btn kl-btn-primary" href={withBase("/mulai")}>
+      Mulai 5 Menit (Untuk Audiens)
+    </a>
+    <a class="kl-btn" href={withBase("/belajar")}>
+      Baca Bab 01–08
+    </a>
+    <a class="kl-btn" href={withBase("/lab")}>
+      Buka Simulator Lab
+    </a>
+    <a class="kl-btn" href={withBase("/analisis")}>
+      Ringkasan Analisis
+    </a>
+  </div>
 </BaseLayout>

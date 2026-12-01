@@ -1,0 +1,46 @@
+{
+  "chapter": "01-masalah-tas",
+  "title": "Cek Pemahaman — Masalah Tas (0/1 Knapsack)",
+  "questions": [
+    {
+      "id": "q1-01-def",
+      "question": "Apa arti '0/1' pada 0/1 Knapsack?",
+      "options": [
+        "Bobot barang hanya boleh 0 atau 1 kg",
+        "Setiap barang hanya boleh dipilih satu kali (1) atau tidak dipilih sama sekali (0)",
+        "Kapasitas tas maksimal 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Variabel keputusan xᵢ ∈ {0, 1} berarti barang ke-i tidak diambil atau diambil tepat satu kali."
+    },
+    {
+      "id": "q1-02-cargo",
+      "question": "Pada contoh kargo (W = 10; A(5,10), B(4,40), C(6,30), D(3,50)), kombinasi mana yang optimal?",
+      "options": [
+        "B + C (bobot 10, nilai 70)",
+        "B + D (bobot 7, nilai 90)",
+        "C + D (bobot 9, nilai 80)"
+      ],
+      "correctIndex": 1,
+      "explanation": "B + D memiliki total bobot 4 + 3 = 7 ≤ 10 dan total nilai 40 + 50 = 90, tertinggi dari seluruh kombinasi layak."
+    },
+    {
+      "id": "q1-03-greedy-ratio",
+      "question": "Apakah memilih barang berdasarkan rasio nilai/bobot tertinggi selalu menghasilkan nilai optimum pada 0/1 Knapsack?",
+      "options": [
+        "Ya, selalu optimal",
+        "Tidak, greedy-rasio hanyalah heuristik dan bisa kalah dari kombinasi lain",
+        "Ya, asalkan kapasitasnya genap"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pada contoh (6,60), (5,45), (5,45) dengan W = 10, greedy-rasio memilih (6,60) = 60 padahal 45 + 45 = 90 lebih tinggi."
+    },
+    {
+      "id": "q1-04-smartcard",
+      "question": "Pada contoh smart card (W = 7 KB; AES(3,4), SHA-256(4,5), RSA(5,6)), nilai keamanan maksimalnya adalah…",
+      "options": ["6 (hanya RSA)", "9 (AES + SHA-256)", "11 (SHA-256 + RSA)"],
+      "correctIndex": 1,
+      "explanation": "AES + SHA-256 memakai 3 + 4 = 7 KB ≤ 7 KB dengan nilai 4 + 5 = 9. SHA-256 + RSA (9 KB) melebihi kapasitas."
+    }
+  ]
+}
