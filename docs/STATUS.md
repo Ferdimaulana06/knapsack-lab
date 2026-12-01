@@ -4,7 +4,7 @@ Diperbarui agent di akhir setiap phase.
 
 | Phase | Judul | Status | Catatan |
 |---|---|---|---|
-| 0 | Bootstrap repo dan tata kelola | belum | |
+| 0 | Bootstrap repo dan tata kelola | selesai | Verifikasi aturan & tinjauan dokumen di `docs/PHASE-0-REVIEW.md` |
 | 1 | Paket referensi Python + test vector | belum | |
 | 2 | Scaffold web, keamanan, CI | belum | |
 | 3 | Core TypeScript (BigInt) + paritas | belum | |

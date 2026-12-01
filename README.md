@@ -18,7 +18,13 @@ Sedang dibangun bertahap. Lihat [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Mulai cepat
 
-TODO (diisi di Phase 0 dan 2): prasyarat, instalasi, `npm run dev`, `pytest`, `npm run check`.
+### Prasyarat
+
+- **Node.js** LTS aktif (mis. v22 atau v24) dan **npm**
+- **Python** ≥ 3.11
+- **git**
+
+> Instalasi, `npm run dev`, `pytest`, dan `npm run check` akan dilengkapi pada Phase 1 dan Phase 2.
 
 ## Lisensi dan kredit
 

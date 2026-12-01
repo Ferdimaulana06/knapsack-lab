@@ -11,3 +11,7 @@ Agent menambahkan pertanyaan di sini alih-alih menebak. Pemilik proyek menjawab 
 | 5 | Nama anggota kelompok untuk halaman Tentang (dan kontribusi masing-masing)? | Phase 8 | |
 | 6 | Perlu mode gelap di v1? (Default: tidak) | Phase 4 | |
 | 7 | Apakah draf Product Brief asli akan menggantikan `docs/product-brief.md`? | Phase 0 | |
+| 8 | Apakah simulator Knapsack 0/1 (brute/DP/greedy-rasio) di Bab 01 masuk P0 penuh atau cukup versi mini untuk contoh kargo? | Phase 6 | |
+| 9 | Apakah kode/README repo Python lama (`knapsack-cryptography-lab`) akan disalin ke `docs/source/`, atau Phase 1 cukup mengacu pada deskripsi di `docs/`? | Phase 1 | |
+| 10 | Apakah `/kode` dan `/quiz` perlu halaman indeks terpisah dari `/kode/[slug]` dan `/quiz/[slug]`? | Phase 8 | |
+| 11 | Untuk cadangan presentasi offline (bila diakses via IP LAN HTTP di HP), apakah `upgrade-insecure-requests` hanya aktif di produksi? | Phase 2 | |
