@@ -1,0 +1,17 @@
+---
+title: "Mengapa Merkle–Hellman Jebol"
+order: 7
+summary: "Dari brute force dan MITM hingga pencarian kunci setara (ide Shamir) serta konsep serangan lattice."
+objectives:
+  - "Membongkar ciphertext contoh tanpa kunci privat."
+  - "Memahami mengapa kunci publik masih menyimpan struktur tersembunyi."
+refs:
+  - "shamir1984"
+  - "lo1985"
+---
+
+import { AttackLab } from "../../lab/AttackLab";
+
+Meskipun kunci publik tampak acak, struktur superincreasing di baliknya dapat ditemukan kembali lewat kunci setara `[ref:shamir1984]` maupun reduksi lattice pada kepadatan rendah `[ref:lo1985]`.
+
+<AttackLab client:visible />

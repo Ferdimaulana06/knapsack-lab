@@ -1,0 +1,16 @@
+---
+title: "Knapsack di Soal CTF"
+order: 8
+summary: "Strategi menyelesaikan soal CTF berbasis knapsack (Brute Force, MITM, hingga batas lattice)."
+objectives:
+  - "Memilih metode serangan berdasarkan panjang kunci n."
+  - "Memverifikasi kandidat jawaban dengan mengenkripsi ulang."
+refs:
+  - "lo1985"
+---
+
+import { CtfSandbox } from "../../lab/CtfSandbox";
+
+Pada soal CTF, kunci publik $B$ dan ciphertext $C$ diberikan untuk memulihkan pesan. Pemilihan metode bergantung pada ukuran $n$: Brute Force untuk $n \le 22$, Meet-in-the-Middle untuk $n \le 36$, dan reduksi lattice untuk $n$ besar `[ref:lo1985]`.
+
+<CtfSandbox client:visible />

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { AttackLab } from "../../lab/AttackLab";
+import { CtfSandbox } from "../../lab/CtfSandbox";
 import { Knapsack01Lab } from "../../lab/Knapsack01Lab";
 import { MerkleHellmanStepper } from "../../lab/MerkleHellmanStepper";
 import { SubsetSumLab } from "../../lab/SubsetSumLab";
@@ -13,6 +15,8 @@ export function getStaticPaths() {
     { params: { slug: "subset-sum" } },
     { params: { slug: "merkle-hellman" } },
     { params: { slug: "text-blocks" } },
+    { params: { slug: "attack" } },
+    { params: { slug: "ctf" } },
   ];
 }
 
@@ -22,6 +26,8 @@ const TITLES: Record<string, string> = {
   "subset-sum": "Lab: Subset Sum",
   "merkle-hellman": "Lab: Merkle–Hellman Stepper",
   "text-blocks": "Lab: Teks ke Blok Ciphertext",
+  attack: "Lab: Attack Lab",
+  ctf: "Lab: CTF Sandbox",
 };
 
 const { slug } = Astro.params;
@@ -35,4 +41,6 @@ const title = TITLES[slug] ?? `Lab: ${slug}`;
   {slug === "subset-sum" && <SubsetSumLab client:visible />}
   {slug === "merkle-hellman" && <MerkleHellmanStepper client:visible />}
   {slug === "text-blocks" && <TextBlocksLab client:visible />}
+  {slug === "attack" && <AttackLab client:visible />}
+  {slug === "ctf" && <CtfSandbox client:visible />}
 </BaseLayout>

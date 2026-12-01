@@ -11,7 +11,7 @@ Diperbarui agent di akhir setiap phase.
 | 4 | Design system dan primitif UI | selesai | 9 komponen di `web/src/components/`, `/dev/styleguide`, tangkapan layar di `docs/design/` (menunggu tinjauan manusia) |
 | 5 | Irisan vertikal: bab 04 + simulator | selesai | Bab 04 MDX, `SuperincreasingSolver`, `QuizSection`, `localStorage`, ADR 0006 (menunggu tinjauan manusia) |
 | 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | selesai | `Knapsack01Lab`, `SubsetSumLab`, `MerkleHellmanStepper`, `TextBlocksLab` + `/lab` + bab 01/03/06 |
-| 7 | Attack Lab + CTF Sandbox (Worker) | belum | |
+| 7 | Attack Lab + CTF Sandbox (Worker) | selesai | `attack.worker.ts`, `AttackLab`, `CtfSandbox`, `/lab/attack`, `/lab/ctf`, bab 07/08 |
 | 8 | Konten penuh, Kode, Analisis, Quiz | belum | |
 | 9 | Pengerasan dan rilis | belum | |
 | 10 | Opsional: LLL/lattice, Pyodide | belum | |
@@ -22,6 +22,7 @@ Diperbarui agent di akhir setiap phase.
 - Web runtime (Phase 2): `astro@7.4.13`, `@astrojs/react@7.1.9`, `@astrojs/mdx@8.1.6`, `@astrojs/markdown-remark@7.3.10`, `react@19.3.1`, `react-dom@19.3.1`, `katex@0.19.1`, `remark-math@6.0.0`, `rehype-katex@7.0.1`.
 - Web dev (Phase 2): `typescript@6.0.3`, `vitest@5.1.2`, `@playwright/test@1.65.1`, `@axe-core/playwright@4.14.1`, `@astrojs/check@0.9.12`, `@types/node@26.6.11`, `eslint@9.39.5`, `typescript-eslint@8.74.0`, `eslint-plugin-jsx-a11y@6.10.2`, `prettier@3.10.1`, `prettier-plugin-astro@1.1.2`.
 - Keamanan: `.npmrc` memakai `ignore-scripts=true` (build & check berjalan normal). CSP via `web/scripts/csp-hashes.mjs`.
+- Performa & batas final (Phase 7): `equivalentKeys` (`q′ < 2000`, 1623 kunci) di Web Worker dengan 4× CPU throttling selesai dalam **2.722 ms** tanpa memblokir main thread. Batas final tetap sesuai `docs/security.md` §3 (`n ≤ 22` default / `24` maks brute force, `n ≤ 36` MITM, `≤ 512` digit, `≤ 128` elemen).
 
 ## TODO-VERIFY terbuka
 

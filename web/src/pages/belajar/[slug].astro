@@ -4,12 +4,16 @@ import * as Chapter01 from "../../content/belajar/01-masalah-tas.mdx";
 import * as Chapter03 from "../../content/belajar/03-subset-sum.mdx";
 import * as Chapter04 from "../../content/belajar/04-superincreasing.mdx";
 import * as Chapter06 from "../../content/belajar/06-merkle-hellman.mdx";
+import * as Chapter07 from "../../content/belajar/07-mengapa-jebol.mdx";
+import * as Chapter08 from "../../content/belajar/08-knapsack-ctf.mdx";
 
 const CHAPTERS = {
   "01-masalah-tas": Chapter01,
   "03-subset-sum": Chapter03,
   "04-superincreasing": Chapter04,
   "06-merkle-hellman": Chapter06,
+  "07-mengapa-jebol": Chapter07,
+  "08-knapsack-ctf": Chapter08,
 } as const;
 
 type ChapterSlug = keyof typeof CHAPTERS;
@@ -20,6 +24,8 @@ export function getStaticPaths() {
     { params: { slug: "03-subset-sum" } },
     { params: { slug: "04-superincreasing" } },
     { params: { slug: "06-merkle-hellman" } },
+    { params: { slug: "07-mengapa-jebol" } },
+    { params: { slug: "08-knapsack-ctf" } },
   ];
 }
 
