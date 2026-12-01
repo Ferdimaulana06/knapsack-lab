@@ -1,0 +1,18 @@
+/** Input size and computation limits from docs/security.md §3. */
+export const LIMITS = {
+  MAX_TEXT_CHARS: 256,
+  MIN_KEY_N: 4,
+  MAX_KEY_N: 64,
+  DEFAULT_KEY_N: 8,
+  MAX_CTF_DIGITS: 512,
+  MAX_CTF_ELEMENTS: 128,
+  DEFAULT_BRUTE_FORCE_N: 22,
+  MAX_BRUTE_FORCE_N: 24,
+  MAX_MITM_N: 36,
+  MAX_MITM_ENTRIES_PER_SIDE: 1 << 18,
+  DEFAULT_EQUIV_Q_MAX: 2000n,
+  MAX_EQUIV_Q_MAX: 5000n,
+  MAX_DP_N: 100,
+  MAX_DP_CAPACITY: 10000,
+  MAX_DP_CELLS: 1000000,
+} as const;
