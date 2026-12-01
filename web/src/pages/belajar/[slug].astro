@@ -1,14 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import * as Chapter04 from "../../content/belajar/04-superincreasing.mdx";
 
 export function getStaticPaths() {
-  return [{ params: { slug: "01-masalah-tas" } }];
+  return [{ params: { slug: "04-superincreasing" } }, { params: { slug: "01-masalah-tas" } }];
 }
 
 const { slug } = Astro.params;
+const isChapter04 = slug === "04-superincreasing";
+const title = isChapter04 ? Chapter04.frontmatter.title : `Belajar: ${slug}`;
 ---
 
-<BaseLayout title={`Belajar: ${slug}`}>
-  <h1>Belajar: {slug}</h1>
-  <p>Bab pembelajaran — segera hadir.</p>
+<BaseLayout title={title}>
+  {isChapter04 ? (
+    <article>
+      <h1>{Chapter04.frontmatter.title}</h1>
+      <Chapter04.default />
+    </article>
+  ) : (
+    <div>
+      <h1>Belajar: {slug}</h1>
+      <p>Bab pembelajaran — segera hadir.</p>
+    </div>
+  )}
 </BaseLayout>

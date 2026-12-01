@@ -18,8 +18,10 @@ function walkHtml(dir) {
   return files;
 }
 
-const hashes = new Set();
+const scriptHashes = new Set();
+const styleHashes = new Set();
 const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+const styleRegex = /<style\b([^>]*)>([\s\S]*?)<\/style>/gi;
 
 for (const htmlFile of walkHtml(distDir)) {
   const html = readFileSync(htmlFile, "utf8");
@@ -30,14 +32,28 @@ for (const htmlFile of walkHtml(distDir)) {
       continue;
     }
     const digest = createHash("sha256").update(body, "utf8").digest("base64");
-    hashes.add(`'sha256-${digest}'`);
+    scriptHashes.add(`'sha256-${digest}'`);
+  }
+  for (const match of html.matchAll(styleRegex)) {
+    const body = match[2] ?? "";
+    if (body.trim().length === 0) {
+      continue;
+    }
+    const digest = createHash("sha256").update(body, "utf8").digest("base64");
+    styleHashes.add(`'sha256-${digest}'`);
   }
 }
 
 const headersRaw = readFileSync(headersPath, "utf8");
-const hashList = [...hashes].sort().join(" ");
-const replacement = hashList ? `script-src 'self' ${hashList}` : "script-src 'self'";
-const updated = headersRaw.replace(/script-src\s+'self'(?:\s+'sha256-[^']+')*/, replacement);
+const scriptList = [...scriptHashes].sort().join(" ");
+const styleList = [...styleHashes].sort().join(" ");
+const scriptReplacement = scriptList ? `script-src 'self' ${scriptList}` : "script-src 'self'";
+const styleReplacement = styleList ? `style-src 'self' ${styleList}` : "style-src 'self'";
+const updated = headersRaw
+  .replace(/script-src\s+'self'(?:\s+'sha256-[^']+')*/, scriptReplacement)
+  .replace(/style-src\s+'self'(?:\s+'sha256-[^']+')*/, styleReplacement);
 
 writeFileSync(headersPath, updated, "utf8");
-console.log(`csp-hashes: injected ${hashes.size} inline script hash(es) into dist/_headers`);
+console.log(
+  `csp-hashes: injected ${scriptHashes.size} script and ${styleHashes.size} style hash(es) into dist/_headers`,
+);

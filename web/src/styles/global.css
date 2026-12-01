@@ -159,6 +159,13 @@ a {
   max-width: var(--measure);
 }
 
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--space-1);
+}
+
 .site-header {
   border-bottom: 1px solid var(--rule);
   background: var(--paper);

@@ -1,0 +1,88 @@
+---
+title: "Deret Superincreasing: Kasus Mudah yang Jadi Kunci Rahasia"
+order: 4
+summary: "Mengapa deret yang setiap elemennya lebih besar dari jumlah semua elemen sebelumnya bisa diselesaikan seketika dengan greedy."
+objectives:
+  - "Membedakan deret superincreasing ketat dari deret biasa."
+  - "Menyelesaikan Subset Sum pada deret superincreasing secara greedy dari elemen terbesar."
+  - "Menjelaskan mengapa pendekatan greedy gagal pada deret non-superincreasing."
+refs:
+  - "mh1978"
+---
+
+import { SuperincreasingSolver } from "../../lab/SuperincreasingSolver";
+import { QuizSection } from "../../lab/QuizSection";
+import { Callout } from "../../components/Callout";
+import quiz04 from "../quiz/04.json";
+
+## Pertanyaan Pemantik
+
+Pada bab sebelumnya, mencari subset dari himpunan sembarang yang jumlahnya tepat sama dengan target $S$ membutuhkan pencarian eksponensial ($2^n$ kemungkinan). Namun, bagaimana jika deret angkanya disusun sedemikian rupa sehingga setiap balok baru selalu lebih panjang daripada gabungan seluruh balok sebelumnya?
+
+## Intuisi Balok
+
+Bayangkan lima balok kayu dengan panjang $W = (2, 3, 7, 14, 30)$. Perhatikan bahwa jika Anda menumpuk semua balok sebelum balok terakhir ($2 + 3 + 7 + 14 = 26$), tumpukannya **tetap lebih pendek** daripada balok kelima ($30$).
+
+Sifat ini membawa satu akibat besar: ketika Anda ingin membentuk panjang target $S = 23$, Anda langsung tahu balok $30$ **pasti tidak dipakai** (terlalu panjang). Lalu untuk balok $14$: karena semua balok yang lebih kecil jika digabung maksimal hanya $2 + 3 + 7 = 12$ (kurang dari $23$), Anda **wajib mengambil** balok $14$! Tidak ada keraguan, tidak ada coba-coba.
+
+## Contoh Angka: $W = (2, 3, 7, 14, 30)$, Target $S = 23$
+
+Kita periksa dari elemen terbesar ($w_5 = 30$) turun ke elemen terkecil ($w_1 = 2$):
+
+1. Cek $w_5 = 30$: karena $30 > 23$, **lewati** ($m_5 = 0$), sisa $23$.
+2. Cek $w_4 = 14$: karena $14 \le 23$, **ambil** ($m_4 = 1$), sisa $23 - 14 = 9$.
+3. Cek $w_3 = 7$: karena $7 \le 9$, **ambil** ($m_3 = 1$), sisa $9 - 7 = 2$.
+4. Cek $w_2 = 3$: karena $3 > 2$, **lewati** ($m_2 = 0$), sisa $2$.
+5. Cek $w_1 = 2$: karena $2 \le 2$, **ambil** ($m_1 = 1$), sisa $2 - 2 = 0$.
+
+Susun bit dari $m_1$ sampai $m_5$: hasilnya **`10110`**, yang berarti $2 + 7 + 14 = 23$.
+
+## Rumus dengan Nilai Nyata
+
+Sebuah deret $W = (w_1, w_2, \dots, w_n)$ disebut **superincreasing** ketat apabila untuk setiap $i = 2, \dots, n$ berlaku `[ref:mh1978]`:
+
+$$
+w_i > \sum_{j=1}^{i-1} w_j
+$$
+
+Pada contoh kita:
+
+- $w_2 = 3 > 2$
+- $w_3 = 7 > 2 + 3 = 5$
+- $w_4 = 14 > 2 + 3 + 7 = 12$
+- $w_5 = 30 > 2 + 3 + 7 + 14 = 26$
+
+Karena sifat ini, algoritma **greedy** dari $i = n$ turun ke $1$ hanya memerlukan tepat $n$ kali perbandingan ($O(n)$), bukan $2^n$. Dalam kriptografi Merkle–Hellman, **deret superincreasing inilah yang disimpan sebagai kunci privat** `[ref:mh1978]`.
+
+## Coba Sendiri
+
+Tebak dulu bit mana yang dipilih sebelum menekan tombol **Ungkap & Jalankan Greedy**. Setelah itu, coba aktifkan **Mode Eksplor** atau tekan tombol **Coba Deret Gagal** untuk melihat apa yang terjadi jika deretnya tidak superincreasing.
+
+<SuperincreasingSolver client:visible />
+
+## Kesalahan Umum
+
+<Callout variant="kesalahan" title="Kesalahan umum: mengira greedy berlaku untuk semua deret">
+  <p>
+    Algoritma greedy dari elemen terbesar{" "}
+    <strong>hanya dijamin benar pada deret superincreasing ketat</strong>. Pada deret biasa seperti{" "}
+    <code>(2, 4, 5, 8)</code> dengan target <code>9</code>, greedy akan mengambil <code>8</code>{" "}
+    lalu terjebak di sisa <code>1</code> padahal <code>4 + 5 = 9</code>!
+  </p>
+</Callout>
+
+<Callout variant="perhatikan" title="Perbandingan ketat (&gt;) bukan (&ge;)">
+  <p>
+    Deret <code>(2, 3, 5)</code> <strong>bukan</strong> superincreasing ketat karena $5 = 2 + 3$
+    (sama dengan jumlah sebelumnya, tidak lebih besar). Jika targetnya $5$, ada dua solusi (
+    <code>110</code> dan <code>001</code>), sehingga dekripsi tidak lagi unik.
+  </p>
+</Callout>
+
+## Cek Pemahaman
+
+<QuizSection client:visible quizData={quiz04} />
+
+## Lanjut
+
+Setelah melihat betapa mudahnya deret superincreasing diselesaikan, bab berikutnya akan membahas bagaimana **trapdoor** menyamarkan deret mudah ini menjadi kunci publik yang tampak acak.

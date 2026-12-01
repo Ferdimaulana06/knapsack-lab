@@ -1,0 +1,31 @@
+{
+  "chapter": "04-superincreasing",
+  "title": "Cek Pemahaman — Deret Superincreasing",
+  "questions": [
+    {
+      "id": "q1-strict-definition",
+      "question": "Manakah deret berikut yang merupakan deret superincreasing ketat?",
+      "options": ["2, 3, 5, 11", "2, 3, 6, 12", "1, 4, 4, 10"],
+      "correctIndex": 1,
+      "explanation": "Pada 2, 3, 6, 12: 3 > 2, 6 > 2+3=5, dan 12 > 2+3+6=11. Pada 2, 3, 5, 11 elemen ketiga (5) sama dengan 2+3 sehingga tidak lebih besar secara ketat."
+    },
+    {
+      "id": "q2-greedy-direction",
+      "question": "Mengapa algoritma greedy pada deret superincreasing memeriksa dari elemen terbesar (wₙ) turun ke terkecil (w₁)?",
+      "options": [
+        "Agar bilangan yang lebih besar selalu diabaikan",
+        "Karena jumlah seluruh elemen sebelum wᵢ selalu lebih kecil daripada wᵢ, sehingga jika sisa S ≥ wᵢ maka wᵢ wajib diambil",
+        "Supaya kompleksitasnya turun dari O(n) menjadi O(1)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sifat wᵢ > Σⱼ<ᵢ wⱼ menjamin seluruh elemen yang lebih kecil tidak akan pernah cukup untuk mencapai S jika S ≥ wᵢ, sehingga keputusan ambil/lewati di tiap posisi bersifat pasti tanpa perlu coba-coba."
+    },
+    {
+      "id": "q3-complexity",
+      "question": "Jika n = 20, berapa kali perbandingan yang dilakukan solver greedy pada deret superincreasing?",
+      "options": ["20 operasi", "400 operasi", "1.048.576 operasi (2²⁰)"],
+      "correctIndex": 0,
+      "explanation": "Greedy memeriksa setiap elemen tepat satu kali dari indeks n−1 turun ke 0, sehingga jumlah operasinya linear O(n) = 20, bukan eksponensial 2ⁿ."
+    }
+  ]
+}

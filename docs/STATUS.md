@@ -9,7 +9,7 @@ Diperbarui agent di akhir setiap phase.
 | 2 | Scaffold web, keamanan, CI | selesai | Astro 7.4.13 + CSP hash via `csp-hashes.mjs` + `.npmrc` `ignore-scripts=true` |
 | 3 | Core TypeScript (BigInt) + paritas | selesai | 11 modul `web/src/core/` + paritas 100% vector Python + ADR 0005 |
 | 4 | Design system dan primitif UI | selesai | 9 komponen di `web/src/components/`, `/dev/styleguide`, tangkapan layar di `docs/design/` (menunggu tinjauan manusia) |
-| 5 | Irisan vertikal: bab 04 + simulator | belum | |
+| 5 | Irisan vertikal: bab 04 + simulator | selesai | Bab 04 MDX, `SuperincreasingSolver`, `QuizSection`, `localStorage`, ADR 0006 (menunggu tinjauan manusia) |
 | 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | belum | |
 | 7 | Attack Lab + CTF Sandbox (Worker) | belum | |
 | 8 | Konten penuh, Kode, Analisis, Quiz | belum | |
