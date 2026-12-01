@@ -1,0 +1,58 @@
+{
+  "module": "knapsack_variants",
+  "version": 1,
+  "cases": [
+    {
+      "id": "bounded-materi",
+      "description": "Bounded cap=10, (3,5,2),(4,6,2) -> x=(2,1), Z=16",
+      "input": {
+        "variant": "bounded",
+        "items": [
+          [
+            "3",
+            "5",
+            "2"
+          ],
+          [
+            "4",
+            "6",
+            "2"
+          ]
+        ],
+        "capacity": "10"
+      },
+      "expected": {
+        "best_value": "16",
+        "solution": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "unbounded-materi",
+      "description": "Unbounded cap=10, (3,5),(5,7) -> x=(3,0), Z=15",
+      "input": {
+        "variant": "unbounded",
+        "items": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "5",
+            "7"
+          ]
+        ],
+        "capacity": "10"
+      },
+      "expected": {
+        "best_value": "15",
+        "solution": [
+          3,
+          0
+        ]
+      }
+    }
+  ]
+}

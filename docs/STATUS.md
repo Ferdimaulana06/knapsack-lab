@@ -5,7 +5,7 @@ Diperbarui agent di akhir setiap phase.
 | Phase | Judul | Status | Catatan |
 |---|---|---|---|
 | 0 | Bootstrap repo dan tata kelola | selesai | Verifikasi aturan & tinjauan dokumen di `docs/PHASE-0-REVIEW.md` |
-| 1 | Paket referensi Python + test vector | belum | |
+| 1 | Paket referensi Python + test vector | selesai | 8 modul + 3 skrip demo + 8 berkas test vector; 1623 kunci setara terverifikasi |
 | 2 | Scaffold web, keamanan, CI | belum | |
 | 3 | Core TypeScript (BigInt) + paritas | belum | |
 | 4 | Design system dan primitif UI | belum | |

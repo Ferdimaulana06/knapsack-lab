@@ -1,0 +1,109 @@
+{
+  "module": "superincreasing",
+  "version": 1,
+  "cases": [
+    {
+      "id": "check-valid",
+      "description": "[2, 3, 7, 14, 30] is strictly superincreasing",
+      "input": {
+        "op": "is_superincreasing",
+        "seq": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "check-not-strict",
+      "description": "[2, 3, 5] is not strictly superincreasing",
+      "input": {
+        "op": "is_superincreasing",
+        "seq": [
+          "2",
+          "3",
+          "5"
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "solve-materi-34",
+      "description": "a=(2,7,11,21), S=34 -> 1011",
+      "input": {
+        "op": "solve",
+        "seq": [
+          "2",
+          "7",
+          "11",
+          "21"
+        ],
+        "target": "34"
+      },
+      "expected": {
+        "bits": "1011",
+        "step_count": 4
+      }
+    },
+    {
+      "id": "solve-demo-23",
+      "description": "W=(2,3,7,14,30), S=23 -> 10110",
+      "input": {
+        "op": "solve",
+        "seq": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "target": "23"
+      },
+      "expected": {
+        "bits": "10110",
+        "step_count": 5
+      }
+    },
+    {
+      "id": "solve-err-not-superincreasing",
+      "description": "solve([2,3,5], 5) -> NOT_SUPERINCREASING",
+      "input": {
+        "op": "solve",
+        "seq": [
+          "2",
+          "3",
+          "5"
+        ],
+        "target": "5"
+      },
+      "expected": {
+        "error": "NOT_SUPERINCREASING"
+      }
+    },
+    {
+      "id": "solve-err-invalid-target",
+      "description": "solve([2,3,7,14,30], 1) -> INVALID_CIPHERTEXT",
+      "input": {
+        "op": "solve",
+        "seq": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "target": "1"
+      },
+      "expected": {
+        "error": "INVALID_CIPHERTEXT"
+      }
+    }
+  ]
+}

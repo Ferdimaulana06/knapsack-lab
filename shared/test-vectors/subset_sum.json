@@ -1,0 +1,36 @@
+{
+  "module": "subset_sum",
+  "version": 1,
+  "cases": [
+    {
+      "id": "legacy-2357-10",
+      "description": "[2,3,5,7], target=10 -> {3,7} and {2,3,5}",
+      "input": {
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "7"
+        ],
+        "target": "10"
+      },
+      "expected": {
+        "choice_bits": [
+          "0101",
+          "1110"
+        ],
+        "solutions": [
+          [
+            "3",
+            "7"
+          ],
+          [
+            "2",
+            "3",
+            "5"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "module": "modmath",
+  "version": 1,
+  "cases": [
+    {
+      "id": "gcd-17-61",
+      "description": "gcd(17, 61) = 1",
+      "input": {
+        "op": "gcd",
+        "a": "17",
+        "b": "61"
+      },
+      "expected": {
+        "value": "1"
+      }
+    },
+    {
+      "id": "egcd-48-18",
+      "description": "egcd(48, 18)",
+      "input": {
+        "op": "egcd",
+        "a": "48",
+        "b": "18"
+      },
+      "expected": {
+        "g": "6",
+        "x": "-1",
+        "y": "3"
+      }
+    },
+    {
+      "id": "inv-17-61",
+      "description": "17^-1 mod 61 = 18",
+      "input": {
+        "op": "mod_inverse",
+        "a": "17",
+        "m": "61"
+      },
+      "expected": {
+        "value": "18"
+      }
+    },
+    {
+      "id": "inv-large-bigint",
+      "description": "64-bit+ modular inverse beyond Number.MAX_SAFE_INTEGER",
+      "input": {
+        "op": "mod_inverse",
+        "a": "12345678901234567891",
+        "m": "99999999999999999989"
+      },
+      "expected": {
+        "value": "32431292169531322322"
+      }
+    },
+    {
+      "id": "inv-not-coprime",
+      "description": "mod_inverse(6, 15) -> R_NOT_COPRIME",
+      "input": {
+        "op": "mod_inverse",
+        "a": "6",
+        "m": "15"
+      },
+      "expected": {
+        "error": "R_NOT_COPRIME"
+      }
+    }
+  ]
+}

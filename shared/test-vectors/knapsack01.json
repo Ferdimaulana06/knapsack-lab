@@ -1,0 +1,107 @@
+{
+  "module": "knapsack01",
+  "version": 1,
+  "cases": [
+    {
+      "id": "legacy-apples-books-ball",
+      "description": "Apel(2,3), Buku(3,5), Bola(4,6), cap=5 -> {Apel, Buku} = 8",
+      "input": {
+        "items": [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "5"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ],
+        "capacity": "5"
+      },
+      "expected": {
+        "best_value": "8",
+        "solutions": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "bf_best_value": "8"
+      }
+    },
+    {
+      "id": "materi-cargo",
+      "description": "Kargo cap=10 -> {B, D} = 90",
+      "input": {
+        "items": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "4",
+            "40"
+          ],
+          [
+            "6",
+            "30"
+          ],
+          [
+            "3",
+            "50"
+          ]
+        ],
+        "capacity": "10"
+      },
+      "expected": {
+        "best_value": "90",
+        "solutions": [
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "bf_best_value": "90"
+      }
+    },
+    {
+      "id": "materi-smartcard",
+      "description": "Smart card cap=7 -> x=(1,1,0), Z=9",
+      "input": {
+        "items": [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ],
+        "capacity": "7"
+      },
+      "expected": {
+        "best_value": "9",
+        "solutions": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "bf_best_value": "9"
+      }
+    }
+  ]
+}

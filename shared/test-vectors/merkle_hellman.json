@@ -1,0 +1,173 @@
+{
+  "module": "merkle_hellman",
+  "version": 1,
+  "cases": [
+    {
+      "id": "keygen-demo",
+      "description": "W=[2,3,7,14,30], q=61, r=17 -> B=[34,51,58,55,22]",
+      "input": {
+        "op": "make_public_key",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "61",
+        "r": "17"
+      },
+      "expected": {
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ]
+      }
+    },
+    {
+      "id": "roundtrip-10110",
+      "description": "10110 -> C=147 -> 10110",
+      "input": {
+        "op": "encrypt_decrypt",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "61",
+        "r": "17",
+        "bits": "10110"
+      },
+      "expected": {
+        "ciphertext": "147",
+        "r_inv": "18",
+        "product": "2646",
+        "transformed": "23",
+        "bits": "10110"
+      }
+    },
+    {
+      "id": "roundtrip-01010",
+      "description": "01010 -> C=106 -> 01010",
+      "input": {
+        "op": "encrypt_decrypt",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "61",
+        "r": "17",
+        "bits": "01010"
+      },
+      "expected": {
+        "ciphertext": "106",
+        "r_inv": "18",
+        "product": "1908",
+        "transformed": "17",
+        "bits": "01010"
+      }
+    },
+    {
+      "id": "err-q-too-small",
+      "description": "q <= sum(W) -> Q_TOO_SMALL",
+      "input": {
+        "op": "make_public_key",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "56",
+        "r": "17"
+      },
+      "expected": {
+        "error": "Q_TOO_SMALL"
+      }
+    },
+    {
+      "id": "err-r-not-coprime",
+      "description": "gcd(15, 60) != 1 -> R_NOT_COPRIME",
+      "input": {
+        "op": "make_public_key",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "60",
+        "r": "15"
+      },
+      "expected": {
+        "error": "R_NOT_COPRIME"
+      }
+    },
+    {
+      "id": "err-length-mismatch",
+      "description": "encrypt_block('1011', pub) -> LENGTH_MISMATCH",
+      "input": {
+        "op": "encrypt_block",
+        "bits": "1011",
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ]
+      },
+      "expected": {
+        "error": "LENGTH_MISMATCH"
+      }
+    },
+    {
+      "id": "err-invalid-bits",
+      "description": "encrypt_block('10210', pub) -> INVALID_BITS",
+      "input": {
+        "op": "encrypt_block",
+        "bits": "10210",
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ]
+      },
+      "expected": {
+        "error": "INVALID_BITS"
+      }
+    },
+    {
+      "id": "err-invalid-ciphertext",
+      "description": "C=17 -> C'=1 -> INVALID_CIPHERTEXT",
+      "input": {
+        "op": "decrypt_block",
+        "ciphertext": "17",
+        "private_key": [
+          "2",
+          "3",
+          "7",
+          "14",
+          "30"
+        ],
+        "q": "61",
+        "r": "17"
+      },
+      "expected": {
+        "error": "INVALID_CIPHERTEXT"
+      }
+    }
+  ]
+}

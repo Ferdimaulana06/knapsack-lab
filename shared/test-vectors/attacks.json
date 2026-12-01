@@ -1,0 +1,48 @@
+{
+  "module": "attacks",
+  "version": 1,
+  "cases": [
+    {
+      "id": "bf-mitm-147",
+      "description": "Recover 10110 from B=[34,51,58,55,22], C=147",
+      "input": {
+        "op": "decrypt",
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ],
+        "ciphertext": "147"
+      },
+      "expected": {
+        "solutions": [
+          "10110"
+        ],
+        "mitm_solutions": [
+          "10110"
+        ]
+      }
+    },
+    {
+      "id": "equivalent-keys-2000",
+      "description": "find_equivalent_keys(B, 2000) yields 1623 pairs",
+      "input": {
+        "op": "find_equivalent_keys",
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ],
+        "q_max": "2000"
+      },
+      "expected": {
+        "count": 1623,
+        "contains_61_17": true
+      }
+    }
+  ]
+}

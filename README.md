@@ -24,7 +24,19 @@ Sedang dibangun bertahap. Lihat [`docs/STATUS.md`](docs/STATUS.md).
 - **Python** ≥ 3.11
 - **git**
 
-> Instalasi, `npm run dev`, `pytest`, dan `npm run check` akan dilengkapi pada Phase 1 dan Phase 2.
+> Instalasi, `npm run dev`, dan `npm run check` akan dilengkapi pada Phase 2.
+
+### Menjalankan Python (Phase 1+)
+
+```powershell
+cd python
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+pytest
+ruff check .
+python -m knapsack_lab.vectors --check
+```
 
 ## Lisensi dan kredit
 
