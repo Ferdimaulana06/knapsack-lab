@@ -17,7 +17,6 @@ export function BitRow({
     <div className="kl-bitrow" role="group" aria-label="Deretan bit pesan">
       {Array.from(bits).map((bit, idx) => {
         const isOn = bit === "1";
-        const ariaLabel = `${labelPrefix} ${idx + 1}, nilai ${bit}`;
         const className = `kl-bit ${isOn ? "kl-bit-on" : ""} ${interactive ? "kl-bit-btn" : ""}`;
 
         if (interactive && onToggle) {
@@ -27,9 +26,9 @@ export function BitRow({
               type="button"
               className={className}
               aria-pressed={isOn}
-              aria-label={ariaLabel}
               onClick={() => onToggle(idx)}
             >
+              <span className="sr-only">{`${labelPrefix} ${idx + 1}, nilai `}</span>
               <span>{bit}</span>
               <span className="kl-bit-idx">{`m${idx + 1}`}</span>
             </button>
@@ -37,7 +36,8 @@ export function BitRow({
         }
 
         return (
-          <div key={idx} className={className} aria-label={ariaLabel}>
+          <div key={idx} className={className}>
+            <span className="sr-only">{`${labelPrefix} ${idx + 1}, nilai `}</span>
             <span>{bit}</span>
             <span className="kl-bit-idx">{`m${idx + 1}`}</span>
           </div>

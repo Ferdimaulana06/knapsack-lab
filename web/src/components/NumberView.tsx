@@ -37,7 +37,9 @@ export function NumberView({ value, label }: NumberViewProps): JSX.Element {
         type="button"
         className="kl-btn"
         onClick={handleCopy}
-        aria-label={`Salin ${label ?? "angka"}`}
+        aria-label={
+          status === "copied" ? `Tersalin ${label ?? "angka"}` : `Salin ${label ?? "angka"}`
+        }
       >
         {status === "copied" ? "Tersalin" : "Salin"}
       </button>

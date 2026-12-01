@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const designDir = resolve(__dirname, "../../../docs/design");
+const designDir = resolve(process.cwd(), "../docs/design");
 
 test("styleguide passes a11y, layout, SVG CSP, touch target, keyboard, and reduced-motion checks", async ({
   page,

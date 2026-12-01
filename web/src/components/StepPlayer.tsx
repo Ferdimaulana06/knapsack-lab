@@ -102,7 +102,7 @@ export function StepPlayer<R>({
           onClick={stepBack}
           onKeyDown={handleKeyDown}
           disabled={safeIndex <= 0}
-          aria-label="Langkah sebelumnya"
+          aria-label="Mundur ke langkah sebelumnya"
         >
           Mundur
         </button>
@@ -122,7 +122,7 @@ export function StepPlayer<R>({
           onClick={stepForward}
           onKeyDown={handleKeyDown}
           disabled={safeIndex >= total - 1}
-          aria-label="Langkah berikutnya"
+          aria-label="Maju ke langkah berikutnya"
         >
           Maju
         </button>
