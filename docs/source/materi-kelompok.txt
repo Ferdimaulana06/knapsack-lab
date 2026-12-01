@@ -1,0 +1,164 @@
+halooo jadi gini, aku dapat tugas kelompok matkul kriptografi untuk membuat ppt tentang algoritma knapsack....terus kalo bisa yang dipresentasikan ituu nanti memuat latar belakang/pengertian. konsep matematika, kode program/demo program, analisis kelemahan kode program
+
+nah kurang lebih gitu kemudian aku mendapatkan jatah kode program/demo program dan analisis kelemahan kode program gitu....untuk kodenya itu bisa untuk membuat sendiri atau menggunakan kode yang ada di internet gituuu...nah enaknya gimana yaa aku membuatnya gituu, aku malah niatnya itu ada kek aku buat kode program simple dulu yang menjelaskan atau menerapkan algoritma knapsack terus bisa dijalankan gitu..terus aku bisa menjelaskan kelemahannya terus ada juga kode program dari internet terus dianalisis kelemahannya juga, terus juga mungkin dijelaskan atau penjelasan algoritma knapsack itu gimaan penggunaannya dalam soal" ctf yak...nah kemudiann aku niatnya mau bikin web simple kecil"an aja yang bisa dikasih ke audiens untuk menjelaskan full tentang algoritma knapsack gitu, web interaktif gitu agar besok audiens bisa juga untuk mencoba belajar melalui webnya ituu gituu...nah menurutmu gimanaa, tapi sebelum ituu bisa bantu jelaskan full tentang algoritma knapsack dalam kriptografi inii juga dari awal aku ituu sama sekali belum paham algoritma ini soalnya hehe
+
+tapi ini untuk latar belakang dan konsep matematika yang ada yaa dari temanku
+
+LATAR BELAKANG
+1. Konsep Dasar Algoritma Knapsack dan Hubungannya dengan Kriptografi
+	Dalam bidang ilmu komputer dan matematika, terdapat berbagai permasalahan yang membutuhkan perhitungan untuk menentukan suatu keputusan terbaik berdasarkan batasan tertentu. Salah satu permasalahan tersebut dikenal dengan istilah Knapsack Problem. Knapsack merupakan permasalahan optimasi yang bertujuan untuk menentukan kombinasi beberapa objek agar memperoleh nilai atau keuntungan maksimal tanpa melebihi kapasitas yang telah ditentukan. Setiap objek memiliki bobot dan nilai masing-masing, sehingga diperlukan perhitungan untuk menentukan kombinasi objek yang paling sesuai dengan kapasitas yang tersedia. Permasalahan ini banyak digunakan dalam kajian optimasi karena memiliki berbagai bentuk dan dapat diterapkan untuk menyelesaikan persoalan yang berkaitan dengan pengelolaan sumber daya (Cacchiani et al., 2022).
+	Secara umum, penyelesaian Knapsack dilakukan dengan mempertimbangkan dua hal utama, yaitu nilai yang ingin dimaksimalkan dan kapasitas yang menjadi batasan. Artinya, pemilihan objek tidak hanya didasarkan pada nilai tertinggi atau bobot terendah secara terpisah, tetapi harus memperhatikan kombinasi seluruh objek yang tersedia. Salah satu bentuk dasarnya adalah 0/1 Knapsack, yaitu setiap objek hanya dapat dipilih satu kali atau tidak dipilih sama sekali. Melalui pendekatan tersebut, Knapsack menjadi salah satu permasalahan yang menarik untuk dipelajari karena membutuhkan perhitungan dalam menentukan kombinasi terbaik dari sejumlah pilihan yang tersedia.
+	Selain digunakan dalam bidang optimasi, konsep Knapsack juga pernah dikembangkan dalam bidang kriptografi. Salah satu permasalahan yang memiliki hubungan dengan penerapan tersebut adalah Subset Sum Problem, yaitu persoalan untuk menentukan apakah suatu nilai tertentu dapat diperoleh dari penjumlahan beberapa bilangan dalam suatu himpunan. Konsep ini kemudian dimanfaatkan sebagai dasar dalam pengembangan sistem kriptografi kunci publik (public-key cryptography). Dalam penerapannya, pesan diubah ke dalam bentuk biner, kemudian setiap bit dikombinasikan dengan deret bilangan tertentu melalui operasi penjumlahan untuk menghasilkan suatu ciphertext.
+	Salah satu sistem kriptografi yang menggunakan pendekatan tersebut adalah Merkle–Hellman Knapsack Cryptosystem yang diperkenalkan oleh Ralph C. Merkle dan Martin E. Hellman pada tahun 1978 melalui makalah berjudul Hiding Information and Signatures in Trapdoor Knapsacks. Sistem ini menggunakan konsep trapdoor, yaitu informasi rahasia yang memungkinkan seseorang melakukan proses dekripsi dengan lebih mudah apabila memiliki kunci yang sesuai. Dengan demikian, persoalan matematis yang sebelumnya digunakan untuk mencari kombinasi nilai dapat dikembangkan menjadi suatu mekanisme untuk menyandikan dan mengembalikan informasi.
+	Berdasarkan hal tersebut, Knapsack tidak hanya dapat dipahami sebagai persoalan optimasi dalam matematika, tetapi juga memiliki keterkaitan dengan perkembangan teknologi kriptografi. Pemahaman terhadap konsep dasarnya diperlukan untuk mengetahui bagaimana persoalan kombinasi bilangan dapat dimanfaatkan dalam proses penyandian informasi, khususnya pada sistem kriptografi berbasis Knapsack.
+2. Jenis-Jenis Variasi Knapsack
+	Knapsack Problem memiliki beberapa variasi yang dikembangkan berdasarkan aturan pemilihan objek, jumlah objek yang tersedia, serta batasan kapasitas yang digunakan. Perbedaan tersebut muncul karena setiap permasalahan memiliki kondisi yang tidak selalu sama, sehingga diperlukan model Knapsack yang sesuai untuk menyelesaikannya. Dalam perkembangannya, variasi Knapsack tidak hanya membahas pemilihan objek berdasarkan bobot dan nilai, tetapi juga mencakup permasalahan dengan beberapa wadah, kelompok objek, maupun lebih dari satu batasan kapasitas (Cacchiani et al., 2022).
+	Beberapa variasi dasar Knapsack antara lain 0/1 Knapsack, Bounded Knapsack, dan Unbounded Knapsack. Pada 0/1 Knapsack, setiap objek hanya dapat dipilih satu kali atau tidak dipilih sama sekali. Berbeda dengan itu, Bounded Knapsack memperbolehkan suatu objek diambil lebih dari satu kali, tetapi jumlah pengambilannya dibatasi oleh ketersediaan objek. Sementara itu, Unbounded Knapsack memungkinkan suatu objek dipilih secara berulang tanpa batas jumlah pengambilan tertentu, selama kapasitas yang tersedia masih mencukupi. Perbedaan ketiga variasi tersebut terletak pada aturan pengambilan objek yang akan memengaruhi proses perhitungan dan penyelesaian masalah.
+	Selain ketiga variasi tersebut, terdapat pula Subset Sum Problem yang memiliki karakteristik berbeda dari Knapsack pada umumnya. Permasalahan ini berfokus pada pencarian kombinasi beberapa bilangan yang jumlahnya harus sesuai dengan nilai target tertentu.
+	Dalam bidang kriptografi, tidak semua variasi Knapsack digunakan secara langsung sebagai dasar pembentukan sistem penyandian. Salah satu konsep yang memiliki keterkaitan khusus adalah Subset Sum Problem, karena persoalan tersebut menjadi dasar matematis dalam pengembangan beberapa sistem kriptografi berbasis Knapsack, termasuk Merkle–Hellman Knapsack Cryptosystem. Oleh karena itu, mempelajari berbagai variasi Knapsack dapat membantu memahami perbedaan karakteristik setiap permasalahan serta mengetahui konsep matematis yang digunakan dalam pengembangan sistem kriptografi.
+3. Jenis-Jenis Model Matematika Knapsack
+	Setiap variasi Knapsack dapat dinyatakan dalam model matematika agar aturan pemilihan objek dan batasan kapasitasnya lebih jelas. Model tersebut umumnya terdiri dari tiga komponen, yaitu variabel keputusan, fungsi tujuan, dan fungsi kendala. Misalkan terdapat n objek, di mana objek ke-i memiliki nilai vᵢ dan bobot wᵢ, serta kapasitas wadah sebesar W. Variabel keputusan xᵢ menyatakan jumlah objek ke-i yang dipilih (Cacchiani et al., 2022).
+a. Model 0/1 Knapsack
+Pada model ini, variabel keputusan hanya bernilai 0 atau 1, yaitu objek tidak dipilih atau dipilih. Model ini menjadi dasar bagi sebagian besar variasi Knapsack lainnya.
+Maksimalkan  Z = Σ vᵢ xᵢ          (i = 1, 2, ..., n)
+Dengan kendala  Σ wᵢ xᵢ ≤ W
+                            xᵢ ∈ {0, 1}
+b. Model Bounded Knapsack
+Model ini memperbolehkan objek dipilih lebih dari satu kali, tetapi dibatasi oleh jumlah ketersediaan objek bᵢ.
+Maksimalkan  Z = Σ vᵢ xᵢ
+Dengan kendala  Σ wᵢ xᵢ ≤ W
+                           0 ≤ xᵢ ≤ bᵢ, xᵢ bilangan bulat
+c. Model Unbounded Knapsack
+Pada model ini, batas atas jumlah pengambilan objek ditiadakan, sehingga xᵢ dapat bernilai bilangan bulat nonnegatif berapa pun selama kapasitas masih mencukupi.
+Maksimalkan  Z = Σ vᵢ xᵢ
+Dengan kendala  Σ wᵢ xᵢ ≤ W
+                            xᵢ ≥ 0, xᵢ bilangan bulat
+
+d. Model Subset Sum Problem
+	Model ini merupakan kasus khusus Knapsack di mana nilai dan bobot setiap objek sama (vᵢ = wᵢ = aᵢ). Tujuannya bukan memaksimalkan nilai, melainkan mencari himpunan bagian yang jumlahnya tepat sama dengan nilai target S.
+Cari  xᵢ ∈ {0, 1}  sehingga  Σ aᵢ xᵢ = S
+	Dari berbagai model tersebut terlihat bahwa perbedaan antarvariasi Knapsack terletak pada domain variabel keputusan, bentuk fungsi tujuan, serta jumlah dan jenis kendala yang digunakan. Dalam konteks kriptografi, model yang paling relevan adalah Subset Sum Problem, karena proses enkripsi pada sistem Merkle–Hellman pada dasarnya menjumlahkan elemen deret kunci publik berdasarkan bit-bit pesan, sedangkan kesulitan menemukan kembali bit-bit tersebut dari hasil penjumlahan merupakan inti keamanan sistemnya (Merkle & Hellman, 1978). 
+4. Contoh Penerapan Algoritma Knapsack 
+	Algoritma Knapsack dapat diterapkan pada dua kelompok bidang, yaitu optimasi pengambilan keputusan dan kriptografi.
+a. Penerapan pada Bidang Optimasi
+	Dalam bidang optimasi, Knapsack digunakan untuk persoalan yang memiliki sumber daya terbatas, antara lain:
+1. Pemuatan barang (cargo loading), yaitu memilih barang yang dimuat ke kendaraan atau kontainer agar nilai muatan maksimal tanpa melebihi kapasitas.
+2. Pemilihan proyek atau alokasi anggaran, yaitu menentukan proyek yang dikerjakan agar manfaat total maksimal sesuai batas anggaran.
+3. Pemilihan portofolio investasi, yaitu menentukan aset yang dibeli agar keuntungan maksimal dengan dana terbatas.
+4. Pemotongan bahan (cutting stock), yaitu menentukan pola pemotongan bahan agar sisa bahan seminimal mungkin.
+Sebagai contoh, misalkan seorang pengusaha memiliki wadah berkapasitas W = 10 kg dan empat barang dengan data berikut.
+Barang
+Bobot (kg)
+Nilai (ribu rupiah)
+A
+5
+10
+B
+4
+40
+C
+6
+30
+D
+3
+50
+Persoalan ini diselesaikan dengan model 0/1 Knapsack. Kombinasi yang mungkin dan hasilnya adalah sebagai berikut.
+1. B + D: bobot 7 kg, nilai 90
+2. C + D: bobot 9 kg, nilai 80
+3. B + C: bobot 10 kg, nilai 70
+4. A + D: bobot 8 kg, nilai 60
+	Kombinasi terbaik adalah barang B dan D dengan total bobot 7 kg dan total nilai 90 ribu rupiah. Contoh ini menunjukkan bahwa pemilihan tidak cukup hanya berdasarkan nilai tertinggi atau bobot terendah, tetapi harus mempertimbangkan kombinasi seluruh objek terhadap kapasitas.
+b. Penerapan pada Bidang Kriptografi
+	Dalam kriptografi, konsep Subset Sum digunakan pada Merkle–Hellman Knapsack Cryptosystem. Sistem ini menggunakan deret superincreasing (setiap elemen lebih besar daripada jumlah seluruh elemen sebelumnya) sebagai kunci privat, yang kemudian diubah menjadi deret acak sebagai kunci publik melalui perkalian modular. Berikut contoh sederhananya.
+Pembentukan kunci
+1. Kunci privat: deret superincreasing W = {2, 3, 7, 14, 30}
+2. Modulus q = 61 (lebih besar dari jumlah deret, yaitu 56) dan pengali r = 17 (relatif prima terhadap 61)
+3. Kunci publik: Bᵢ = r · Wᵢ mod q
+  1. 2 × 17 mod 61 = 34
+  2. 3 × 17 mod 61 = 51
+  3. 7 × 17 mod 61 = 58
+  4. 14 × 17 mod 61 = 55
+  5. 30 × 17 mod 61 = 22
+4. Jadi kunci publik B = {34, 51, 58, 55, 22}.
+Enkripsi
+Pesan biner 10110 dienkripsi dengan menjumlahkan elemen kunci publik pada posisi bit 1:
+C = 34 + 58 + 55 = 147
+Dekripsi
+1. Hitung invers modular r⁻¹ dengan 17 × r⁻¹ ≡ 1 (mod 61), sehingga r⁻¹ = 18.
+2. Hitung C′ = C × r⁻¹ mod q = 147 × 18 mod 61 = 23.
+3. Selesaikan C′ = 23 dengan deret privat {2, 3, 7, 14, 30} secara greedy dari elemen terbesar:
+  1. 30 > 23, sehingga bit 0
+  2. 14 ≤ 23, sehingga bit 1 (sisa 9)
+  3. 7 ≤ 9, sehingga bit 1 (sisa 2)
+  4. 3 > 2, sehingga bit 0
+  5. 2 ≤ 2, sehingga bit 1 (sisa 0)
+	Jika bit disusun sesuai urutan deret (2, 3, 7, 14, 30), hasilnya adalah 1, 0, 1, 1, 0, yaitu 10110, sama dengan pesan awal. Pihak yang tidak memiliki kunci privat hanya melihat deret acak {34, 51, 58, 55, 22} sehingga harus menyelesaikan Subset Sum Problem secara umum, sedangkan pemilik kunci privat dapat menyelesaikannya dengan mudah karena memiliki trapdoor berupa q dan r.
+	Meskipun konsepnya menarik, sistem Merkle–Hellman akhirnya terbukti tidak aman. Adi Shamir mempublikasikan algoritma berwaktu polinomial yang mampu memecahkan versi dasar sistem ini pada awal tahun 1980-an. Karena itu, sistem ini lebih bernilai sebagai bahan pembelajaran dan sejarah perkembangan kriptografi kunci publik daripada sebagai sistem yang layak dipakai secara praktis.
+
+1. 
+Model 0/1 Knapsack
+
+Sebuah smart card memiliki kapasitas memori maksimal W=7KB. Tersedia 3 modul keamanan yang masing-masing hanya boleh dipasang maksimal 1 kali (xi{0,1}):
+1. Modul 1 (AES): bobot w1=3KB, skor keamanan v1=4
+2. Modul 2 (SHA-256): bobot w2=4KB, skor keamanan v2=5
+3. Modul 3 (RSA): bobot w3=5KB, skor keamanan v3=6
+Tentukan kombinasi modul agar skor keamanan maksimal.
+Model Matematika:
+1. Fungsi tujuan: Maksimalkan Z=4x1+5x2+6x3
+2. Kendala: 3x1+4x2+5x37, dengan x1,x2,x3{0,1}
+Perhitungan:
+kapasitas memori (7KB):(x1,x2,x3)=(1,0,0)Bobot=37,Z=4(1)=4(x1,x2,x3)=(0,1,0)Bobot=47,Z=5(1)=5(x1,x2,x3)=(0,0,1)Bobot=57,Z=6(1)=6(x1,x2,x3)=(1,1,0)Bobot=3+4=77,Z=4+5=9(x1,x2,x3)=(1,0,1)Bobot=3+5=8>7 (tidak memenuhi)
+Kesimpulan: 
+Solusi optimal adalah x1=1,x2=1,x3=0 (memasang AES dan SHA-256) dengan total memori 7KB dan skor keamanan maksimal Z=9
+
+2.Model Bounded Knapsack 
+
+Sebuah paket data memiliki kapasitas ruang kunci W=10byte. Tersedia 2 jenis blok kunci dengan jumlah stok terbatas (bi):
+1. Kunci A: bobot w1=3byte, nilai entropi v1=5, batas stok b1=2
+2. Kunci B: bobot w2=4byte, nilai entropi v2=6, batas stok b2=2
+Tentukan jumlah masing-masing kunci agar entropi maksimal
+Model Matematika:
+1. Fungsi tujuan: Maksimalkan Z=5x1+6x2
+2. Kendala: 3x1+4x210, dengan 0x12, 0x22, dan xi bilangan bulat
+Perhitungan:
+kapasitas (10byte) dan batas stok:x1=2,x2=0Bobot=3(2)=610,Z=5(2)=10x1=0,x2=2Bobot=4(2)=810,Z=6(2)=12x1=1,x2=1Bobot=3(1)+4(1)=710,Z=5(1)+6(1)=11x1=2,x2=1Bobot=3(2)+4(1)=1010,Z=5(2)+6(1)=16x1=1,x2=2Bobot=3(1)+4(2)=11>10 (tidak memenuhi)
+Kesimpulan: 
+Solusi optimal adalah x1=2 dan x2=1 dengan total bobot 10byte dan nilai entropi maksimal Z=16.
+
+3.Model Unbounded Knapsack
+
+Sistem otentikasi memiliki batas waktu proses W=10ms. Tersedia 2 jenis lapisan pengacakan yang dapat diulang berapa kali pun (xi0) selama waktu mencukupi:
+1. Lapisan 1 (Substitusi): waktu w1=3ms, skor kerumitan v1=5
+2. Lapisan 2 (Permutasi): waktu w2=5ms, skor kerumitan v2=7
+jumlah pengulangan tiap lapisan agar skor kerumitan maksimal.
+Model Matematika:
+1. Fungsi tujuan: Maksimalkan Z=5x1+7x2
+2. Kendala: 3x1+5x210, dengan x1,x20 bilangan bulat.
+Perhitungan:
+Karena tidak ada batas atas bi, Lapisan 1 dapat dipilih hingga 3 kali:x1=0,x2=2Waktu=5(2)=1010,Z=7(2)=14x1=1,x2=1Waktu=3(1)+5(1)=810,Z=5(1)+7(1)=12x1=2,x2=0Waktu=3(2)=610,Z=5(2)=10x1=3,x2=0Waktu=3(3)=910,Z=5(3)=15
+Kesimpulan:
+Solusi optimal adalah x1=3 dan x2=0 (mengulang Lapisan Substitusi sebanyak 3 kali) dengan total waktu 9ms dan skor kerumitan maksimal Z=15
+
+4.Model Subset Sum Problem 
+
+Diketahui deret kunci berupa barisan superincreasing (setiap elemen lebih besar dari jumlah semua elemen sebelumnya):
+a=(2,7,11,21)
+
+1. Proses Enkripsi (Menghitung Target S): Misalkan pesan biner 4-bit yang akan dikirim adalah x=(1,0,1,1), sehingga x1=1,x2=0,x3=1,x4=1.
+
+S=i=14aixi=(21)+(70)+(111)+(211)=2+0+11+21=34
+Nilai ciphertext yang dikirim adalah S=34.
+
+1. Proses Penyelesaian Subset Sum (Menemukan Kembali Bit Pesan xi): Diberikan S=34 dan deret a=(2,7,11,21), cari xi{0,1} sehingga:
+
+2x1+7x2+11x3+21x4=34
+
+Karena deret bersifat superincreasing, kita kurangi S mulai dari elemen terbesar (a4) ke terkecil (a1):
+Cek a4=21: karena 2134, maka x4=1. Sisa =34-21=13.
+Cek a3=11: karena 1113, maka x3=1. Sisa =13-11=2.
+Cek a2=7: karena 7>2, maka x2=0. Sisa tetap =2.
+Cek a1=2: karena 22, maka x1=1. Sisa =2-2=0.
+Kesimpulan: 
+Himpunan bagian yang jumlahnya tepat 34 adalah {2,11,21}, sehingga pesan asli berhasil ditemukan kembali sebagai x=(1,0,1,1).
+
+nah tapi kita fokus belajar algoritma knapsack dulu yaa, baru nanti buat kode yang simple untuk menjelaskan algoritma knapsack, mungkin pakai python aja, terus cari kode di internet..baru kalau masih bisa kita buat webnya gituuu okeyy..gas yuu

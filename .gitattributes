@@ -1,0 +1,16 @@
+# Normalize line endings: LF in the repository and in every checkout.
+# The project targets Node/Python tooling and CI on Linux; Windows
+# contributors must not introduce CRLF churn.
+* text=auto eol=lf
+
+# Binary assets are never diffed or normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
