@@ -1,14 +1,38 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Knapsack01Lab } from "../../lab/Knapsack01Lab";
+import { MerkleHellmanStepper } from "../../lab/MerkleHellmanStepper";
+import { SubsetSumLab } from "../../lab/SubsetSumLab";
+import { SuperincreasingSolver } from "../../lab/SuperincreasingSolver";
+import { TextBlocksLab } from "../../lab/TextBlocksLab";
 
 export function getStaticPaths() {
-  return [{ params: { slug: "superincreasing" } }];
+  return [
+    { params: { slug: "superincreasing" } },
+    { params: { slug: "knapsack01" } },
+    { params: { slug: "subset-sum" } },
+    { params: { slug: "merkle-hellman" } },
+    { params: { slug: "text-blocks" } },
+  ];
 }
 
+const TITLES: Record<string, string> = {
+  superincreasing: "Lab: Deret Superincreasing",
+  knapsack01: "Lab: Knapsack 0/1 & Varian",
+  "subset-sum": "Lab: Subset Sum",
+  "merkle-hellman": "Lab: Merkle–Hellman Stepper",
+  "text-blocks": "Lab: Teks ke Blok Ciphertext",
+};
+
 const { slug } = Astro.params;
+const title = TITLES[slug] ?? `Lab: ${slug}`;
 ---
 
-<BaseLayout title={`Lab: ${slug}`}>
-  <h1>Lab: {slug}</h1>
-  <p>Simulator interaktif — segera hadir.</p>
+<BaseLayout title={title}>
+  <h1>{title}</h1>
+  {slug === "superincreasing" && <SuperincreasingSolver client:visible />}
+  {slug === "knapsack01" && <Knapsack01Lab client:visible />}
+  {slug === "subset-sum" && <SubsetSumLab client:visible />}
+  {slug === "merkle-hellman" && <MerkleHellmanStepper client:visible />}
+  {slug === "text-blocks" && <TextBlocksLab client:visible />}
 </BaseLayout>

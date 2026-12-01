@@ -1,0 +1,16 @@
+---
+title: "Masalah Tas (0/1 Knapsack)"
+order: 1
+summary: "Memilih kombinasi barang dengan nilai maksimal tanpa melebihi kapasitas tas, serta mengapa heuristik greedy-rasio bisa gagal."
+objectives:
+  - "Memahami model 0/1 Knapsack (bobot wᵢ, nilai vᵢ, kapasitas W)."
+  - "Melihat mengapa greedy-rasio hanya heuristik pada 0/1 Knapsack."
+refs:
+  - "cacchiani2022"
+---
+
+import { Knapsack01Lab } from "../../lab/Knapsack01Lab";
+
+Pada persoalan **0/1 Knapsack**, setiap barang hanya bisa dipilih sekali ($x_i = 1$) atau tidak dipilih ($x_i = 0$) dengan kendala $\sum w_i x_i \le W$ `[ref:cacchiani2022]`. Contoh kargo: kapasitas $W = 10$, barang B (4 kg, 40) + D (3 kg, 50) menghasilkan nilai optimal $90$.
+
+<Knapsack01Lab client:visible />

@@ -1,26 +1,35 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import * as Chapter01 from "../../content/belajar/01-masalah-tas.mdx";
+import * as Chapter03 from "../../content/belajar/03-subset-sum.mdx";
 import * as Chapter04 from "../../content/belajar/04-superincreasing.mdx";
+import * as Chapter06 from "../../content/belajar/06-merkle-hellman.mdx";
+
+const CHAPTERS = {
+  "01-masalah-tas": Chapter01,
+  "03-subset-sum": Chapter03,
+  "04-superincreasing": Chapter04,
+  "06-merkle-hellman": Chapter06,
+} as const;
+
+type ChapterSlug = keyof typeof CHAPTERS;
 
 export function getStaticPaths() {
-  return [{ params: { slug: "04-superincreasing" } }, { params: { slug: "01-masalah-tas" } }];
+  return [
+    { params: { slug: "01-masalah-tas" } },
+    { params: { slug: "03-subset-sum" } },
+    { params: { slug: "04-superincreasing" } },
+    { params: { slug: "06-merkle-hellman" } },
+  ];
 }
 
 const { slug } = Astro.params;
-const isChapter04 = slug === "04-superincreasing";
-const title = isChapter04 ? Chapter04.frontmatter.title : `Belajar: ${slug}`;
+const chapter = CHAPTERS[slug as ChapterSlug];
 ---
 
-<BaseLayout title={title}>
-  {isChapter04 ? (
-    <article>
-      <h1>{Chapter04.frontmatter.title}</h1>
-      <Chapter04.default />
-    </article>
-  ) : (
-    <div>
-      <h1>Belajar: {slug}</h1>
-      <p>Bab pembelajaran — segera hadir.</p>
-    </div>
-  )}
+<BaseLayout title={chapter.frontmatter.title}>
+  <article>
+    <h1>{chapter.frontmatter.title}</h1>
+    <chapter.default />
+  </article>
 </BaseLayout>

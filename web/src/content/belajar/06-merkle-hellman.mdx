@@ -1,0 +1,19 @@
+---
+title: "Kriptosistem Merkle–Hellman"
+order: 6
+summary: "Bagaimana deret superincreasing disamarkan menjadi kunci publik dengan trapdoor (q, r), lalu dipakai untuk enkripsi dan dekripsi."
+objectives:
+  - "Mengikuti keygen, enkripsi, dan dekripsi Merkle–Hellman langkah demi langkah."
+  - "Memahami syarat q > Σwᵢ dan cara kerja teks UTF-8 menjadi blok."
+refs:
+  - "mh1978"
+---
+
+import { MerkleHellmanStepper } from "../../lab/MerkleHellmanStepper";
+import { TextBlocksLab } from "../../lab/TextBlocksLab";
+
+**Merkle–Hellman** mengubah deret superincreasing privat $W$ menjadi kunci publik $B$ melalui perkalian modular $b_i = r \cdot w_i \bmod q$ `[ref:mh1978]`.
+
+<MerkleHellmanStepper client:visible />
+
+<TextBlocksLab client:visible />

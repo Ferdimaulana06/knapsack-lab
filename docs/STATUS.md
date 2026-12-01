@@ -10,7 +10,7 @@ Diperbarui agent di akhir setiap phase.
 | 3 | Core TypeScript (BigInt) + paritas | selesai | 11 modul `web/src/core/` + paritas 100% vector Python + ADR 0005 |
 | 4 | Design system dan primitif UI | selesai | 9 komponen di `web/src/components/`, `/dev/styleguide`, tangkapan layar di `docs/design/` (menunggu tinjauan manusia) |
 | 5 | Irisan vertikal: bab 04 + simulator | selesai | Bab 04 MDX, `SuperincreasingSolver`, `QuizSection`, `localStorage`, ADR 0006 (menunggu tinjauan manusia) |
-| 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | belum | |
+| 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | selesai | `Knapsack01Lab`, `SubsetSumLab`, `MerkleHellmanStepper`, `TextBlocksLab` + `/lab` + bab 01/03/06 |
 | 7 | Attack Lab + CTF Sandbox (Worker) | belum | |
 | 8 | Konten penuh, Kode, Analisis, Quiz | belum | |
 | 9 | Pengerasan dan rilis | belum | |

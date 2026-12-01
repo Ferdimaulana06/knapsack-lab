@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+
+const labs = [
+  {
+    slug: "knapsack01",
+    title: "Knapsack 0/1, Bounded & Unbounded",
+    desc: "Bandingkan Brute Force, DP, dan heuristik Greedy-Rasio.",
+  },
+  {
+    slug: "subset-sum",
+    title: "Subset Sum",
+    desc: "Bandingkan Brute Force, DP, dan Meet-in-the-Middle beserta skala n.",
+  },
+  {
+    slug: "superincreasing",
+    title: "Deret Superincreasing",
+    desc: "Tebak bit lalu jalankan greedy langkah demi langkah atau Mode Eksplor.",
+  },
+  {
+    slug: "merkle-hellman",
+    title: "Merkle–Hellman Stepper",
+    desc: "Siklus lengkap keygen (CSPRNG/manual), enkripsi, dan dekripsi lipat-modulo.",
+  },
+  {
+    slug: "text-blocks",
+    title: "Teks UTF-8 → Blok Ciphertext",
+    desc: "Konversi teks menjadi bit, padding blok, dan sifat deterministik.",
+  },
+];
+---
+
+<BaseLayout title="Daftar Simulator Lab">
+  <h1>Lab Simulator Interaktif</h1>
+  <p>
+    Pilih simulator di bawah untuk mencoba langsung algoritma dan melihat langkah serta biayanya.
+  </p>
+  <ul>
+    {labs.map((lab) => (
+      <li>
+        <a href={withBase(`/lab/${lab.slug}`)}>
+          <strong>{lab.title}</strong>
+        </a>
+        {" — "}
+        {lab.desc}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

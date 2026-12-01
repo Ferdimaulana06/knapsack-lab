@@ -40,8 +40,10 @@ test("chapter 04 vertical slice: predict -> play -> explore -> quiz -> localStor
   await solver.scrollIntoViewIfNeeded();
   const bitButtons = solver.locator(".kl-bit-btn");
   await expect(bitButtons).toHaveCount(5);
-  await bitButtons.nth(0).click();
-  await expect(solver.getByText(/Jumlah tebakanmu:\s*2\b/i)).toBeVisible();
+  await expect(async () => {
+    await bitButtons.nth(0).click();
+    await expect(solver.getByText(/Jumlah tebakanmu:\s*2\b/i)).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 5000 });
   await bitButtons.nth(2).click();
   await bitButtons.nth(3).click();
   await expect(solver.getByText(/Jumlah tebakanmu:\s*23\b/i)).toBeVisible();
@@ -104,8 +106,10 @@ test("chapter 04 survives when localStorage is denied", async ({ page }) => {
   const quizSection = page.locator('section[aria-label*="Cek Pemahaman"]');
   await quizSection.scrollIntoViewIfNeeded();
   const q1Opt = quizSection.getByRole("button", { name: "2, 3, 6, 12" });
-  await q1Opt.click();
-  await expect(q1Opt).toHaveAttribute("aria-pressed", "true");
+  await expect(async () => {
+    await q1Opt.click();
+    await expect(q1Opt).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+  }).toPass({ timeout: 5000 });
   await quizSection.getByRole("button", { name: /Karena jumlah seluruh elemen/i }).click();
   await quizSection.getByRole("button", { name: "20 operasi" }).click();
   await quizSection.getByRole("button", { name: /Simpan & Periksa Semua Jawaban/i }).click();
