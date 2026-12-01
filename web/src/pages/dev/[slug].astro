@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { StyleguideDemo } from "../../components/StyleguideDemo";
 
 export function getStaticPaths() {
   if (import.meta.env.PROD) {
@@ -10,6 +11,9 @@ export function getStaticPaths() {
 ---
 
 <BaseLayout title="Styleguide (Dev)">
-  <h1>Styleguide</h1>
-  <p>Halaman komponen desain (hanya mode pengembangan) — segera hadir.</p>
+  <h1>Styleguide Komponen Knapsack Lab</h1>
+  <p>
+    Halaman pratinjau primitif UI dengan data nyata dari <code>core/</code> (khusus mode dev).
+  </p>
+  <StyleguideDemo client:load />
 </BaseLayout>

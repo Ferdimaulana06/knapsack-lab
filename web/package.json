@@ -11,6 +11,7 @@
     "lint": "eslint . && prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:styleguide": "playwright test --config=playwright.dev.config.ts",
     "check:banned": "node scripts/check-banned.mjs",
     "check:contrast": "node scripts/contrast-check.mjs",
     "check": "npm run typecheck && npm run lint && npm run check:banned && npm run check:contrast && npm run test && npm run build"

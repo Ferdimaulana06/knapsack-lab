@@ -62,3 +62,11 @@ Lugas, spesifik, hangat. Contoh buruk: "Belajar kriptografi dengan mudah dan men
 - [ ] Setiap halaman punya satu elemen visual khas (balok/penggaris) yang mengajarkan sesuatu
 - [ ] Salinan menyebut angka dan aksi nyata, bukan slogan
 - [ ] Tidak ada emoji sebagai ikon
+
+## Keputusan (Phase 4)
+
+- **Geometri `BlockRuler` & `CostMeter`:** seluruh dimensi memakai atribut SVG (`x`, `y`, `width`, `height`, `viewBox`) dan kelas CSS berbasis token; tidak ada atribut `style` inline (terverifikasi 0 di Playwright). Balok kecil diberi lebar minimum `14` unit SVG dan label angkanya diletakkan di kanan luar balok agar tetap terbaca.
+- **Prop peran warna (`tone`):** komponen memakai prop `tone: "private" | "public" | "neutral"` alih-alih `role` agar tidak bertabrakan dengan atribut ARIA `role`.
+- **Kontrol jempol `StepPlayer`:** pada layar `< 768 px`, `.kl-player-controls` menempel di bawah (`position: sticky; bottom: 0`) dengan `padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom))`, dan pintasan keyboard (`ArrowLeft`, `ArrowRight`, `Space`) dipasang langsung pada elemen kontrol interaktif agar lolos `jsx-a11y`.
+- **Salin angka di `NumberView`:** menggunakan `navigator.clipboard.writeText` dengan cadangan pesan status manual bila Clipboard API diblokir/tidak tersedia.
+- **Tangkapan layar styleguide:** tersimpan di `docs/design/styleguide-{mobile-small,mobile,tablet,desktop}.png`.
