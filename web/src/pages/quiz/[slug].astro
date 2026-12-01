@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { slug: "01-masalah-tas" } }];
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout title={`Quiz: ${slug}`}>
+  <h1>Quiz: {slug}</h1>
+  <p>Latihan pemahaman — segera hadir.</p>
+</BaseLayout>

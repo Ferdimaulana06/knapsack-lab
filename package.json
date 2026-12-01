@@ -1,0 +1,10 @@
+{
+  "name": "knapsack-lab",
+  "private": true,
+  "scripts": {
+    "check:python": "node -e \"const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path');const found=['python/.venv/Scripts/python.exe','python/.venv/bin/python'].find(p=>fs.existsSync(p));const py=found?path.resolve(found):'python';for(const args of [['-m','pytest'],['-m','ruff','check','.'],['-m','knapsack_lab.vectors','--check']])execFileSync(py,args,{cwd:path.resolve('python'),stdio:'inherit'});\"",
+    "check:web": "npm --prefix web run check",
+    "check": "npm run check:python && npm run check:web",
+    "check:e2e": "npm --prefix web run test:e2e"
+  }
+}

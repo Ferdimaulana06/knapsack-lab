@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) {
+    return [];
+  }
+  return [{ params: { slug: "styleguide" } }];
+}
+---
+
+<BaseLayout title="Styleguide (Dev)">
+  <h1>Styleguide</h1>
+  <p>Halaman komponen desain (hanya mode pengembangan) — segera hadir.</p>
+</BaseLayout>

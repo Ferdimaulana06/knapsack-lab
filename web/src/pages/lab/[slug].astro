@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { slug: "superincreasing" } }];
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout title={`Lab: ${slug}`}>
+  <h1>Lab: {slug}</h1>
+  <p>Simulator interaktif — segera hadir.</p>
+</BaseLayout>

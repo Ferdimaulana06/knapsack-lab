@@ -24,7 +24,24 @@ Sedang dibangun bertahap. Lihat [`docs/STATUS.md`](docs/STATUS.md).
 - **Python** ≥ 3.11
 - **git**
 
-> Instalasi, `npm run dev`, dan `npm run check` akan dilengkapi pada Phase 2.
+### Menjalankan Web & Pemeriksaan Menyeluruh (Phase 2+)
+
+Dari folder `web/`:
+
+```powershell
+npm ci
+npm run dev          # server pengembangan
+npm run check        # typecheck, lint, check:banned, contrast, vitest, build
+npm run preview      # jalankan serve-dist.mjs dengan header CSP
+npm run test:e2e     # Playwright mobile/desktop + axe + CSP
+```
+
+Dari root repo:
+
+```powershell
+npm run check        # Python (pytest, ruff, vectors --check) + web check
+npm run check:e2e    # Playwright E2E
+```
 
 ### Menjalankan Python (Phase 1+)
 

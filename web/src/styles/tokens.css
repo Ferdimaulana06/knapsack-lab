@@ -1,0 +1,41 @@
+:root {
+  /* Surfaces */
+  --paper: #f6f1e7;
+  --paper-2: #ede6d6;
+  --ink: #1b1a17;
+  --ink-2: #4a463d;
+  --rule: #cfc6b2;
+
+  /* Semantic roles */
+  --private: #0f6b6b;
+  --private-bg: #d5e8e4;
+  --public: #a0451a;
+  --public-bg: #f0dacb;
+  --accent: #23408e;
+
+  /* Status */
+  --ok: #2f6b2f;
+  --warn: #8a5a00;
+  --bad: #a12b2b;
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Scale & spacing */
+  --text-base: 1.125rem; /* 18px mobile base */
+  --text-sm: 0.9rem;
+  --text-lg: 1.406rem;
+  --text-xl: 1.758rem;
+  --text-2xl: 2.197rem;
+  --measure: 65ch;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --radius: 4px;
+}

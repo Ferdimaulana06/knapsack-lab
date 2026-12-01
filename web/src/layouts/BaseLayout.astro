@@ -1,0 +1,95 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Website pembelajaran interaktif Knapsack Problem, Subset Sum, dan Merkle–Hellman.",
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: "Belajar", href: withBase("/belajar/01-masalah-tas"), prefix: withBase("/belajar") },
+  { label: "Lab", href: withBase("/lab/superincreasing"), prefix: withBase("/lab") },
+  { label: "Kode", href: withBase("/kode/knapsack01"), prefix: withBase("/kode") },
+  { label: "Analisis", href: withBase("/analisis"), prefix: withBase("/analisis") },
+  { label: "Quiz", href: withBase("/quiz/01-masalah-tas"), prefix: withBase("/quiz") },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Knapsack Lab</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="stylesheet" href={withBase("/katex/katex.min.css")} />
+    <link
+      rel="preload"
+      href={withBase("/fonts/ibm-plex-sans-400-latin.woff2")}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={withBase("/fonts/newsreader-600-latin.woff2")}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">
+      Lewati ke konten utama
+    </a>
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a class="site-brand" href={withBase("/")}>
+          Knapsack Lab
+        </a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={currentPath.startsWith(item.prefix) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="konten-utama" class="container">
+      <div class="prose">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="edu-banner" role="note">
+          <strong>Hanya untuk belajar.</strong> Merkle–Hellman sudah terbukti tidak aman. Jangan
+          memasukkan data rahasia.
+        </p>
+        <nav class="footer-links" aria-label="Tautan pelengkap">
+          <a href={withBase("/mulai")}>Mulai 5 Menit</a>
+          <a href={withBase("/glosarium")}>Glosarium</a>
+          <a href={withBase("/referensi")}>Referensi</a>
+          <a href={withBase("/tentang")}>Tentang</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

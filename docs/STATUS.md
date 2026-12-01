@@ -6,7 +6,7 @@ Diperbarui agent di akhir setiap phase.
 |---|---|---|---|
 | 0 | Bootstrap repo dan tata kelola | selesai | Verifikasi aturan & tinjauan dokumen di `docs/PHASE-0-REVIEW.md` |
 | 1 | Paket referensi Python + test vector | selesai | 8 modul + 3 skrip demo + 8 berkas test vector; 1623 kunci setara terverifikasi |
-| 2 | Scaffold web, keamanan, CI | belum | |
+| 2 | Scaffold web, keamanan, CI | selesai | Astro 7.4.13 + CSP hash via `csp-hashes.mjs` + `.npmrc` `ignore-scripts=true` |
 | 3 | Core TypeScript (BigInt) + paritas | belum | |
 | 4 | Design system dan primitif UI | belum | |
 | 5 | Irisan vertikal: bab 04 + simulator | belum | |
@@ -19,6 +19,9 @@ Diperbarui agent di akhir setiap phase.
 ## Keputusan dan angka yang ditetapkan
 
 (Isi oleh agent: batas ukuran final, versi dependency, hasil ukur performa.)
+- Web runtime (Phase 2): `astro@7.4.13`, `@astrojs/react@7.1.9`, `@astrojs/mdx@8.1.6`, `@astrojs/markdown-remark@7.3.10`, `react@19.3.1`, `react-dom@19.3.1`, `katex@0.19.1`, `remark-math@6.0.0`, `rehype-katex@7.0.1`.
+- Web dev (Phase 2): `typescript@6.0.3`, `vitest@5.1.2`, `@playwright/test@1.65.1`, `@axe-core/playwright@4.14.1`, `@astrojs/check@0.9.12`, `@types/node@26.6.11`, `eslint@9.39.5`, `typescript-eslint@8.74.0`, `eslint-plugin-jsx-a11y@6.10.2`, `prettier@3.10.1`, `prettier-plugin-astro@1.1.2`.
+- Keamanan: `.npmrc` memakai `ignore-scripts=true` (build & check berjalan normal). CSP via `web/scripts/csp-hashes.mjs`.
 
 ## TODO-VERIFY terbuka
 

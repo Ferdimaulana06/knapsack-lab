@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { slug: "knapsack01" } }];
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout title={`Kode: ${slug}`}>
+  <h1>Kode: {slug}</h1>
+  <p>Penjelasan kode Python dan tinjauan kode — segera hadir.</p>
+</BaseLayout>
