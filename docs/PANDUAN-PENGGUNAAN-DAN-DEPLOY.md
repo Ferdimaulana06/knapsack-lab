@@ -105,6 +105,21 @@ curl -sI https://<nama-proyek-anda>.pages.dev/
 ```
 Pastikan muncul header `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, dan `Strict-Transport-Security`.
 
+### Alternatif — Jika yang terbuka adalah Cloudflare **Workers** (bukan Pages)
+
+Jika dashboard membuat proyek berjenis **Worker** dengan deploy command `npx wrangler deploy`, kamu tidak perlu membuat ulang. Repo ini sudah menyertakan `wrangler.jsonc` yang menyajikan `web/dist` sebagai *static assets*, sehingga `_headers` (CSP) tetap berlaku.
+
+1. Buka Worker → **Settings → Build**, lalu isi:
+   - **Production branch**: `main`
+   - **Build command**: `cd web && npm ci && npm run build`
+   - **Deploy command**: `npx wrangler deploy`
+   - **Root directory**: `/`
+2. Pastikan **nama Worker** sama dengan `name` di `wrangler.jsonc` (`knapsack-lab`). Jika berbeda, sesuaikan salah satunya.
+3. **Build variables tidak wajib diisi.** Node di image build Cloudflare sudah `24.x`, dan `SITE_URL`/`BASE_PATH` opsional karena situs ini tidak memakai canonical URL.
+4. Klik **Deploy** / **Retry deployment**.
+5. URL publik berbentuk `https://knapsack-lab.<subdomain>.workers.dev`.
+6. Verifikasi header dan playground persis seperti Langkah C di atas.
+
 ---
 
 ## 3. Cara Orang Lain Mengakses & Cara Pakai Saat Presentasi
