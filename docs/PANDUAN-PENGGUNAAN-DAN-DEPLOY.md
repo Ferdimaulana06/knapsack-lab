@@ -9,8 +9,14 @@ Proyek **Knapsack Lab** sudah **selesai** (Phase 0–9 + Phase 10a Serangan Latt
 ### Prasyarat
 Pastikan sudah terpasang di komputer Anda:
 - **Git**
-- **Node.js** versi `22` (LTS) + `npm`
+- **Node.js** versi `22.23.4` atau lebih baru (disarankan `24` LTS) + `npm`
 - **Python** versi `3.11` atau lebih baru
+
+> **Catatan PowerShell (Windows):** jika perintah `npm` gagal dengan pesan `npm.ps1 cannot be loaded because running scripts is disabled`, jalankan sekali di terminal:
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> ```
+> Alternatif: ganti semua `npm ...` menjadi `npm.cmd ...`.
 
 ### Langkah Instalasi & Menjalankan
 Buka terminal (PowerShell di Windows / Terminal di macOS/Linux) di folder root proyek (`knapsack-lab-starter`):
@@ -57,8 +63,15 @@ Buka terminal (PowerShell di Windows / Terminal di macOS/Linux) di folder root p
 
 Kita menggunakan **Cloudflare Pages** karena gratis, *bandwidth* tidak dibatasi untuk situs statis, dan mendukung berkas `web/dist/_headers` sehingga seluruh kebijakan keamanan (CSP) berjalan penuh.
 
-### Langkah A — Gabungkan Branch Final ke `main` & Push ke GitHub
-Saat ini seluruh kode final berada di branch `phase-10b-pyodide-playground`. Sebelum deploy, gabungkan ke `main` lalu kirim ke GitHub:
+### Langkah A — Pastikan Kode Final Sudah di `main`
+Seluruh kode final (Phase 0–10b) sudah digabungkan ke branch `main` dan di-push ke GitHub. Untuk memastikan salinan lokalmu juga mutakhir:
+
+```powershell
+git checkout main
+git pull origin main
+```
+
+Jika kamu memakai salinan repo lain yang masih di branch phase, gabungkan dulu:
 
 ```powershell
 git checkout main
@@ -77,7 +90,7 @@ git push -u origin main --tags
    - **Build output directory**: `web/dist`
    - **Root directory**: *(biarkan kosong)*
 5. Buka bagian **Environment variables** (tambahkan untuk **Production** dan **Preview**):
-   - `NODE_VERSION` = `22`
+   - `NODE_VERSION` = `24`
    - `SITE_URL` = `https://<nama-proyek-anda>.pages.dev` *(sesuaikan dengan nama proyek Cloudflare Pages yang Anda pilih)*
    - `BASE_PATH` = `/`
 6. Klik **Save and Deploy**.

@@ -20,7 +20,7 @@ Rilis **v1.0.0** — siap presentasi. Lihat [`docs/STATUS.md`](docs/STATUS.md) d
 
 ### Prasyarat
 
-- **Node.js** LTS aktif (mis. v22 atau v24) dan **npm**
+- **Node.js** LTS aktif `22.23.4+` atau `24` dan **npm**
 - **Python** ≥ 3.11
 - **git**
 

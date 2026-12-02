@@ -28,7 +28,7 @@ Lakukan uji pada **satu iPhone (Safari)** dan **satu Android (Chrome)** terhadap
    - **Build output directory**: `web/dist`
    - **Root directory**: *(kosongkan / root repo)*
 4. Tambahkan **Environment variables** (Production & Preview):
-   - `NODE_VERSION` = `22`
+   - `NODE_VERSION` = `24`
    - `SITE_URL` = `https://<nama-proyek>.pages.dev` (atau domain kustom Anda)
    - `BASE_PATH` = `/`
 5. Klik **Save and Deploy**.
