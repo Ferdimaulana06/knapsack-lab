@@ -47,11 +47,15 @@ for (const htmlFile of walkHtml(distDir)) {
 const headersRaw = readFileSync(headersPath, "utf8");
 const scriptList = [...scriptHashes].sort().join(" ");
 const styleList = [...styleHashes].sort().join(" ");
-const scriptReplacement = scriptList ? `script-src 'self' ${scriptList}` : "script-src 'self'";
 const styleReplacement = styleList ? `style-src 'self' ${styleList}` : "style-src 'self'";
 const updated = headersRaw
-  .replace(/script-src\s+'self'(?:\s+'sha256-[^']+')*/, scriptReplacement)
-  .replace(/style-src\s+'self'(?:\s+'sha256-[^']+')*/, styleReplacement);
+  .replace(/script-src\s+'self'(\s+'wasm-unsafe-eval')?(?:\s+'sha256-[^']+')*/g, (_m, wasmFlag) => {
+    const parts = ["'self'"];
+    if (wasmFlag) parts.push("'wasm-unsafe-eval'");
+    if (scriptList) parts.push(scriptList);
+    return `script-src ${parts.join(" ")}`;
+  })
+  .replace(/style-src\s+'self'(?:\s+'sha256-[^']+')*/g, styleReplacement);
 
 writeFileSync(headersPath, updated, "utf8");
 console.log(

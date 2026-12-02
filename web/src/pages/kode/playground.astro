@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PyodidePlayground } from "../../lab/PyodidePlayground";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+---
+
+<BaseLayout
+  title="Playground Python (Pyodide)"
+  description="Jalankan fungsi tetap dari paket knapsack_lab Python asli langsung di browser tanpa CDN."
+>
+  <nav class="kl-breadcrumb" aria-label="Jejak navigasi">
+    <a href={withBase("/")}>Beranda</a> › <a href={withBase("/kode")}>Kode</a> ›{" "}
+    <span aria-current="page">Playground Python</span>
+  </nav>
+
+  <h1>Playground Python (Pyodide)</h1>
+  <p>
+    Ingin membuktikan keluaran paket <code>knapsack_lab</code> Python asli langsung di browser?
+    Runtime WebAssembly (~13 MB) di-hosting mandiri dan hanya diunduh setelah Anda menekan tombol di
+    bawah.
+  </p>
+
+  <PyodidePlayground client:visible basePath={base} />
+</BaseLayout>

@@ -4,7 +4,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**", "playwright-report/**", "test-results/**"],
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      "node_modules/**",
+      "playwright-report/**",
+      "test-results/**",
+      "public/pyodide/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

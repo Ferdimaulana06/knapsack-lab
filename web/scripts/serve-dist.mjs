@@ -13,6 +13,8 @@ const MIME_TYPES = {
   ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".wasm": "application/wasm",
+  ".zip": "application/zip",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".ttf": "font/ttf",
@@ -22,12 +24,19 @@ const MIME_TYPES = {
 
 function parseHeadersFile() {
   const headersPath = join(distDir, "_headers");
-  const result = {};
-  if (!existsSync(headersPath)) return result;
+  const sections = [];
+  if (!existsSync(headersPath)) return sections;
+  let current = null;
   const lines = readFileSync(headersPath, "utf8").split(/\r?\n/);
   for (const line of lines) {
     const trimmed = line.trim();
-    if (!trimmed || trimmed === "/*") continue;
+    if (!trimmed) continue;
+    if (!line.startsWith(" ") && !line.startsWith("\t") && trimmed.startsWith("/")) {
+      current = { pattern: trimmed, headers: {} };
+      sections.push(current);
+      continue;
+    }
+    if (!current) continue;
     const colon = trimmed.indexOf(":");
     if (colon === -1) continue;
     const key = trimmed.slice(0, colon).trim();
@@ -36,12 +45,28 @@ function parseHeadersFile() {
       // Local preview runs over plain HTTP; WebKit upgrades subresources to https:// if present.
       value = value.replace(/;\s*upgrade-insecure-requests\b/gi, "");
     }
-    result[key] = value;
+    current.headers[key] = value;
   }
-  return result;
+  return sections;
 }
 
-const securityHeaders = parseHeadersFile();
+const headerSections = parseHeadersFile();
+
+function headersForPath(urlPath) {
+  const cleanPath = urlPath.split("?")[0] || "/";
+  const merged = {};
+  for (const sec of headerSections) {
+    const pat = sec.pattern;
+    const matches =
+      pat === "/*" ||
+      cleanPath === pat ||
+      (pat.endsWith("/*") && cleanPath.startsWith(pat.slice(0, -1)));
+    if (matches) {
+      Object.assign(merged, sec.headers);
+    }
+  }
+  return merged;
+}
 
 function resolveSafePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
@@ -72,7 +97,7 @@ const server = createServer((req, res) => {
   const reqUrl = req.url || "/";
   const filePath = resolveSafePath(reqUrl);
 
-  for (const [k, v] of Object.entries(securityHeaders)) {
+  for (const [k, v] of Object.entries(headersForPath(reqUrl))) {
     res.setHeader(k, v);
   }
 
