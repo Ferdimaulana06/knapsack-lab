@@ -18,6 +18,8 @@ playwright-report/
 test-results/
 blob-report/
 *.zip
+# Pyodide's standard library is a required runtime asset, not a build artifact.
+!web/public/pyodide/*.zip
 
 # Secrets and local config (never commit)
 .env
