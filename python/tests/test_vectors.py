@@ -5,7 +5,7 @@ from knapsack_lab.vectors import generate_all, main
 
 def test_vectors_generate_all_modules() -> None:
     files = generate_all()
-    assert len(files) == 8
+    assert len(files) == 9
     assert "merkle_hellman.json" in files
     assert "attacks.json" in files
 

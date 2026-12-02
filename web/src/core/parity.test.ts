@@ -5,6 +5,7 @@ import * as attacks from "./attacks";
 import { KnapsackError } from "./errors";
 import * as knapsack01 from "./knapsack01";
 import * as knapsackVariants from "./knapsack-variants";
+import * as lattice from "./lattice";
 import * as merkleHellman from "./merkle-hellman";
 import * as modmath from "./modmath";
 import * as subsetSum from "./subset-sum";
@@ -214,6 +215,17 @@ describe("cross-language parity with Python test vectors", () => {
         expect(eq.length).toBe(c.expected.count);
         expect(eq.some((k) => k.q === 61n && k.r === 17n)).toBe(c.expected.contains_61_17);
       }
+    }
+  }, 15_000);
+
+  it("matches lattice.json (exact rational LLL)", () => {
+    const vec = loadVector("lattice.json");
+    for (const c of vec.cases) {
+      const pub = (c.input.public_key as string[]).map(BigInt);
+      const target = BigInt(c.input.target as string);
+      const res = lattice.lllSubsetSum(pub, target);
+      expect(res.result.solutions).toEqual(c.expected.solutions);
+      expect(res.stats.operations.toString()).toBe(c.expected.operations);
     }
   }, 15_000);
 });

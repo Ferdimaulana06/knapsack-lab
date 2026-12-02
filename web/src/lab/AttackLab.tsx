@@ -1,14 +1,37 @@
 import { useMemo, useState, type JSX } from "react";
 import { BitRow } from "../components/BitRow";
-import { Callout } from "../components/Callout";
 import { CostMeter } from "../components/CostMeter";
 import { density, type EquivalentKey } from "../core/attacks";
 import { LIMITS } from "../core/limits";
-import { decryptBlock } from "../core/merkle-hellman";
+import { decryptBlock, encryptBlock, makePublicKey } from "../core/merkle-hellman";
 import { useAttackWorker } from "./useAttackWorker";
 
 const B_DEMO = [34n, 51n, 58n, 55n, 22n];
 const C_DEMO = 147n;
+
+const W16 = [
+  2n,
+  5n,
+  11n,
+  25n,
+  53n,
+  110n,
+  225n,
+  460n,
+  930n,
+  1870n,
+  3750n,
+  7510n,
+  15030n,
+  30070n,
+  60150n,
+  120310n,
+];
+const BITS16 = "1011001010011010";
+const LLL_LOW_PUB = makePublicKey(W16, 4294967311n, 1234567891n).result;
+const LLL_LOW_C = encryptBlock(BITS16, LLL_LOW_PUB).result;
+const LLL_HIGH_PUB = makePublicKey(W16, 262147n, 131071n).result;
+const LLL_HIGH_C = encryptBlock(BITS16, LLL_HIGH_PUB).result;
 
 export function AttackLab(): JSX.Element {
   const [guessBits, setGuessBits] = useState("00000");
@@ -19,6 +42,14 @@ export function AttackLab(): JSX.Element {
   const [mitmResult, setMitmResult] = useState<{ sol: string[]; ops: bigint; ms: number } | null>(
     null,
   );
+  const [lllResult, setLllResult] = useState<{
+    label: string;
+    sol: string[];
+    density: number;
+    ops: bigint;
+    ms: number;
+  } | null>(null);
+  const [lllLabel, setLllLabel] = useState<string>("");
   const [decryptedViaEq, setDecryptedViaEq] = useState<string | null>(null);
 
   const worker = useAttackWorker();
@@ -43,6 +74,14 @@ export function AttackLab(): JSX.Element {
       setBfResult({ sol: last.solutions, ops: last.operations, ms: last.elapsedMs });
     } else if (last.job === "mitm" && last.solutions && mitmResult === null) {
       setMitmResult({ sol: last.solutions, ops: last.operations, ms: last.elapsedMs });
+    } else if (last.job === "lll" && last.solutions && lllResult === null) {
+      setLllResult({
+        label: lllLabel,
+        sol: last.solutions,
+        density: last.density ?? 0,
+        ops: last.operations,
+        ms: last.elapsedMs,
+      });
     }
   }
 
@@ -70,6 +109,19 @@ export function AttackLab(): JSX.Element {
       type: "start",
       job: "mitm",
       params: { publicKey: B_DEMO, ciphertext: C_DEMO, maxN: LIMITS.MAX_MITM_N },
+    });
+  };
+
+  const runLll = (mode: "low" | "high") => {
+    setLllResult(null);
+    setLllLabel(mode === "low" ? "16-bit kepadatan rendah" : "16-bit kepadatan tinggi");
+    worker.start({
+      type: "start",
+      job: "lll",
+      params:
+        mode === "low"
+          ? { publicKey: LLL_LOW_PUB, target: LLL_LOW_C, maxN: LIMITS.MAX_LLL_N }
+          : { publicKey: LLL_HIGH_PUB, target: LLL_HIGH_C, maxN: LIMITS.MAX_LLL_N },
     });
   };
 
@@ -278,20 +330,46 @@ export function AttackLab(): JSX.Element {
         )}
       </div>
 
-      {/* 5. Density & Lattice Concept */}
+      {/* 5. Density & Lattice (LLL) */}
       <div className="kl-card">
-        <h4>5. Kepadatan (Density) &amp; Konsep Serangan Lattice</h4>
+        <h4>5. Kepadatan (Density) &amp; Serangan Lattice (LLL)</h4>
         <p className="mono">
           Kepadatan d = n / log₂(max(B)) untuk B contoh = <strong>{demoDensity.toFixed(3)}</strong>
         </p>
-        <Callout variant="perhatikan" title="Tentang Serangan Lattice (Konsep)">
-          <p>
-            Pada kunci berkerapatan rendah (d &lt; 0,646 atau versi perbaikan d &lt; 0,9408),
-            serangan reduksi basis lattice (LLL) oleh Lagarias &amp; Odlyzko dapat memecahkan Subset
-            Sum bahkan untuk n besar [ref:lo1985]. Situs ini <strong>tidak</strong>{" "}
-            mengimplementasikan algoritma LLL di browser pada fase ini.
-          </p>
-        </Callout>
+        <p>
+          Reduksi basis lattice LLL (aritmetika rasional eksak <code>BigInt</code> di Web Worker)
+          efektif pada kepadatan rendah (d &lt; 0,646 untuk basis Lagarias–Odlyzko), tetapi{" "}
+          <strong>dapat gagal</strong> pada kepadatan tinggi meski solusi ada [ref:lo1985].
+        </p>
+        <div className="kl-actions-row">
+          <button
+            type="button"
+            className="kl-btn kl-btn-primary"
+            disabled={worker.state.running}
+            onClick={() => runLll("low")}
+          >
+            Uji LLL 16-bit (Kepadatan Rendah)
+          </button>
+          <button
+            type="button"
+            className="kl-btn"
+            disabled={worker.state.running}
+            onClick={() => runLll("high")}
+          >
+            Uji LLL 16-bit (Kepadatan Tinggi)
+          </button>
+        </div>
+        {lllResult && (
+          <div className="kl-player-narration" role="status">
+            <p className={lllResult.sol.length > 0 ? "kl-feedback-ok" : "kl-feedback-bad"}>
+              <strong>{lllResult.label}</strong> (d = {lllResult.density.toFixed(3)}):{" "}
+              {lllResult.sol.length > 0
+                ? `Berhasil menemukan ${lllResult.sol.join(", ")}`
+                : "Gagal menemukan bit target (kepadatan terlalu tinggi untuk basis LO85)"}{" "}
+              · {lllResult.ops.toString()} langkah Lovasz · {lllResult.ms} ms.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

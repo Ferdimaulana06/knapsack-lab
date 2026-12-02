@@ -14,7 +14,8 @@ Diperbarui agent di akhir setiap phase.
 | 7 | Attack Lab + CTF Sandbox (Worker) | selesai | `attack.worker.ts`, `AttackLab`, `CtfSandbox`, `/lab/attack`, `/lab/ctf`, bab 07/08 |
 | 8 | Konten penuh, Kode, Analisis, Quiz | selesai | Bab 01–08 MDX, `/mulai`, `/kode`, `/analisis`, `/quiz` (8 bank soal), `/glosarium`, `/referensi`, `/tentang`, `check-content.mjs` |
 | 9 | Pengerasan dan rilis | selesai | `docs/SECURITY-AUDIT.md`, `docs/PRESENTATION-CHECKLIST.md`, SHA pin CI, `?present=1`, `bundle:offline`, lintas browser Chromium/Firefox/WebKit, Lighthouse mobile lulus, tag `v1.0.0` |
-| 10 | Opsional: LLL/lattice, Pyodide | belum | |
+| 10a | Opsional: Serangan lattice (LLL) | selesai | ADR 0007, `lattice.py`, `lattice.ts` (rasional eksak `BigInt`), `lattice.json`, Worker/AttackLab/CtfSandbox (`n ≤ 32`, `maxSteps = 50 000`) |
+| 10b | Opsional: Playground Pyodide | belum | Membutuhkan ADR 0008 & persetujuan CSP `'wasm-unsafe-eval'` |
 
 ## Keputusan dan angka yang ditetapkan
 

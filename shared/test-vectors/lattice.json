@@ -1,0 +1,86 @@
+{
+  "module": "lattice",
+  "version": 1,
+  "cases": [
+    {
+      "id": "lll-demo",
+      "description": "LLL on demo public key [34,51,58,55,22], target 147 -> ['10110']",
+      "input": {
+        "public_key": [
+          "34",
+          "51",
+          "58",
+          "55",
+          "22"
+        ],
+        "target": "147"
+      },
+      "expected": {
+        "solutions": [
+          "10110"
+        ],
+        "operations": "35"
+      }
+    },
+    {
+      "id": "lll-16bit-low-density",
+      "description": "LLL succeeds on 16-bit low-density Merkle-Hellman (d < 0.65)",
+      "input": {
+        "public_key": [
+          "2469135782",
+          "1877872144",
+          "695344868",
+          "799426098",
+          "1007588558",
+          "2658481369",
+          "2899867571",
+          "965544808",
+          "1391866593",
+          "2244510163",
+          "3949797303",
+          "3065404272",
+          "1296618210",
+          "2054013397",
+          "3568803771",
+          "2303417208"
+        ],
+        "target": "16186467165"
+      },
+      "expected": {
+        "solutions": [
+          "1011001010011010"
+        ],
+        "operations": "107"
+      }
+    },
+    {
+      "id": "lll-16bit-high-density-fail",
+      "description": "LLL fails on 16-bit higher-density Merkle-Hellman (d > 0.65)",
+      "input": {
+        "public_key": [
+          "262142",
+          "131061",
+          "131046",
+          "131011",
+          "130941",
+          "261872",
+          "130511",
+          "260997",
+          "259822",
+          "257472",
+          "252772",
+          "243372",
+          "224572",
+          "186972",
+          "111772",
+          "223519"
+        ],
+        "target": "1494248"
+      },
+      "expected": {
+        "solutions": [],
+        "operations": "115"
+      }
+    }
+  ]
+}

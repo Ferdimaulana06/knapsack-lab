@@ -1,7 +1,7 @@
 import type { ErrorCode } from "../core/errors";
 import type { EquivalentKey } from "../core/attacks";
 
-export type AttackJob = "bruteForce" | "mitm" | "equivalentKeys";
+export type AttackJob = "bruteForce" | "mitm" | "equivalentKeys" | "lll";
 
 export type AttackWorkerRequest =
   | {
@@ -22,6 +22,12 @@ export type AttackWorkerRequest =
       params: { publicKey: bigint[]; qMax: bigint };
       budget?: bigint;
     }
+  | {
+      type: "start";
+      job: "lll";
+      params: { publicKey: bigint[]; target: bigint; maxN?: number; maxSteps?: number };
+      budget?: bigint;
+    }
   | { type: "cancel" };
 
 export type AttackWorkerResponse =
@@ -31,6 +37,7 @@ export type AttackWorkerResponse =
       job: AttackJob;
       solutions?: string[];
       equivalentKeys?: EquivalentKey[];
+      density?: number;
       operations: bigint;
       elapsedMs: number;
       partial?: boolean;

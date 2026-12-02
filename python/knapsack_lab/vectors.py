@@ -11,6 +11,7 @@ from knapsack_lab import (
     attacks,
     knapsack01,
     knapsack_variants,
+    lattice,
     merkle_hellman,
     modmath,
     subset_sum,
@@ -344,6 +345,52 @@ def _build_attacks() -> dict[str, object]:
     return {"module": "attacks", "version": 1, "cases": cases}
 
 
+def _build_lattice() -> dict[str, object]:
+    demo_pub = [34, 51, 58, 55, 22]
+    demo_res = lattice.lll_subset_sum(demo_pub, 147)
+
+    w16 = [2, 5, 11, 25, 53, 110, 225, 460, 930, 1870, 3750, 7510, 15030, 30070, 60150, 120310]
+    pub_low = merkle_hellman.make_public_key(w16, 4294967311, 1234567891)
+    bits16 = "1011001010011010"
+    cipher_low = merkle_hellman.encrypt_block(bits16, pub_low)
+    low_res = lattice.lll_subset_sum(pub_low, cipher_low)
+
+    pub_high = merkle_hellman.make_public_key(w16, 262147, 131071)
+    cipher_high = merkle_hellman.encrypt_block(bits16, pub_high)
+    high_res = lattice.lll_subset_sum(pub_high, cipher_high)
+
+    cases = [
+        {
+            "id": "lll-demo",
+            "description": "LLL on demo public key [34,51,58,55,22], target 147 -> ['10110']",
+            "input": {"public_key": _sl(demo_pub), "target": "147"},
+            "expected": {
+                "solutions": demo_res["solutions"],
+                "operations": _s(int(demo_res["operations"])),
+            },
+        },
+        {
+            "id": "lll-16bit-low-density",
+            "description": "LLL succeeds on 16-bit low-density Merkle-Hellman (d < 0.65)",
+            "input": {"public_key": _sl(pub_low), "target": _s(cipher_low)},
+            "expected": {
+                "solutions": low_res["solutions"],
+                "operations": _s(int(low_res["operations"])),
+            },
+        },
+        {
+            "id": "lll-16bit-high-density-fail",
+            "description": "LLL fails on 16-bit higher-density Merkle-Hellman (d > 0.65)",
+            "input": {"public_key": _sl(pub_high), "target": _s(cipher_high)},
+            "expected": {
+                "solutions": high_res["solutions"],
+                "operations": _s(int(high_res["operations"])),
+            },
+        },
+    ]
+    return {"module": "lattice", "version": 1, "cases": cases}
+
+
 def generate_all() -> dict[str, str]:
     """Return mapping of filename -> serialized JSON content for all vector modules."""
     builders = {
@@ -355,6 +402,7 @@ def generate_all() -> dict[str, str]:
         "knapsack_variants.json": _build_knapsack_variants,
         "subset_sum.json": _build_subset_sum,
         "attacks.json": _build_attacks,
+        "lattice.json": _build_lattice,
     }
     return {name: json.dumps(fn(), indent=2) + "\n" for name, fn in builders.items()}
 

@@ -60,6 +60,19 @@ export function CtfSandbox(): JSX.Element {
     }
   };
 
+  const handleSolveLll = () => {
+    if (!parsed.ok) return;
+    worker.start({
+      type: "start",
+      job: "lll",
+      params: {
+        publicKey: parsed.publicKey,
+        target: parsed.ciphertext,
+        maxN: LIMITS.MAX_LLL_N,
+      },
+    });
+  };
+
   const handleVerifyCandidate = () => {
     if (!parsed.ok) return;
     const ok = verifyCandidateByReencryption(candidate.trim(), parsed.publicKey, parsed.ciphertext);
@@ -162,6 +175,16 @@ export function CtfSandbox(): JSX.Element {
               >
                 Jalankan Solver Worker
               </button>
+              {parsed.publicKey.length <= LIMITS.MAX_LLL_N && (
+                <button
+                  type="button"
+                  className="kl-btn"
+                  disabled={worker.state.running}
+                  onClick={handleSolveLll}
+                >
+                  Jalankan LLL (Lattice)
+                </button>
+              )}
               {worker.state.running && (
                 <button type="button" className="kl-btn" onClick={worker.cancel}>
                   Batal

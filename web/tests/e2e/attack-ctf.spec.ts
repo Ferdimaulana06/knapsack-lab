@@ -45,6 +45,15 @@ test("AttackLab: Worker brute force, MITM, 1623 equivalent keys, decrypt, and ca
     await expect(lab.getByText(/Pencarian dibatalkan/i)).toBeVisible();
   }
 
+  // LLL 16-bit low density succeeds & high density fails honestly
+  await lab.getByRole("button", { name: /Uji LLL 16-bit \(Kepadatan Rendah\)/i }).click();
+  await expect(lab.getByText(/Berhasil menemukan 1011001010011010/i)).toBeVisible({
+    timeout: 15000,
+  });
+
+  await lab.getByRole("button", { name: /Uji LLL 16-bit \(Kepadatan Tinggi\)/i }).click();
+  await expect(lab.getByText(/Gagal menemukan bit target/i)).toBeVisible({ timeout: 15000 });
+
   const axe = await new AxeBuilder({ page }).analyze();
   const bad = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad).toEqual([]);

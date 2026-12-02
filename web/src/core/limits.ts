@@ -15,4 +15,6 @@ export const LIMITS = {
   MAX_DP_N: 100,
   MAX_DP_CAPACITY: 10000,
   MAX_DP_CELLS: 1000000,
+  MAX_LLL_N: 32,
+  MAX_LLL_STEPS: 50_000,
 } as const;
