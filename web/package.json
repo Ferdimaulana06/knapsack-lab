@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/csp-hashes.mjs",
+    "bundle:offline": "npm run build && node scripts/bundle-offline.mjs",
     "preview": "node scripts/serve-dist.mjs",
     "typecheck": "astro sync && astro check && tsc --noEmit",
     "lint": "eslint . && prettier --check .",

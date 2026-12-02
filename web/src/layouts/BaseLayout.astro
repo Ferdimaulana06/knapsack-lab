@@ -48,6 +48,11 @@ const navItems = [
       type="font/woff2"
       crossorigin
     />
+    <script is:inline>
+      if (new URLSearchParams(window.location.search).get("present") === "1") {
+        document.documentElement.classList.add("present-mode");
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#konten-utama">
@@ -58,6 +63,9 @@ const navItems = [
       <div class="container site-header-inner">
         <a class="site-brand" href={withBase("/")}>
           Knapsack Lab
+        </a>
+        <a class="present-exit" href={currentPath}>
+          Keluar mode presentasi
         </a>
         <nav class="site-nav" aria-label="Navigasi utama">
           {navItems.map((item) => (

@@ -12,4 +12,4 @@ Gunakan fitur **Private vulnerability reporting** di tab Security repo GitHub in
 
 ## Dukungan
 
-Hanya versi pada cabang `main` dan rilis terbaru.
+Hanya versi pada cabang `main` dan rilis terbaru (`v1.0.0`).

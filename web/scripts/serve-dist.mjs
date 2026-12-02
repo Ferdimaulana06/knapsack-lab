@@ -31,7 +31,11 @@ function parseHeadersFile() {
     const colon = trimmed.indexOf(":");
     if (colon === -1) continue;
     const key = trimmed.slice(0, colon).trim();
-    const value = trimmed.slice(colon + 1).trim();
+    let value = trimmed.slice(colon + 1).trim();
+    if (key.toLowerCase() === "content-security-policy") {
+      // Local preview runs over plain HTTP; WebKit upgrades subresources to https:// if present.
+      value = value.replace(/;\s*upgrade-insecure-requests\b/gi, "");
+    }
     result[key] = value;
   }
   return result;

@@ -17,6 +17,7 @@ venv/
 playwright-report/
 test-results/
 blob-report/
+*.zip
 
 # Secrets and local config (never commit)
 .env

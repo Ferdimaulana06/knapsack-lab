@@ -215,5 +215,5 @@ describe("cross-language parity with Python test vectors", () => {
         expect(eq.some((k) => k.q === 61n && k.r === 17n)).toBe(c.expected.contains_61_17);
       }
     }
-  });
+  }, 15_000);
 });

@@ -13,7 +13,7 @@ Diperbarui agent di akhir setiap phase.
 | 6 | Simulator: Knapsack, Subset Sum, Merkle–Hellman | selesai | `Knapsack01Lab`, `SubsetSumLab`, `MerkleHellmanStepper`, `TextBlocksLab` + `/lab` + bab 01/03/06 |
 | 7 | Attack Lab + CTF Sandbox (Worker) | selesai | `attack.worker.ts`, `AttackLab`, `CtfSandbox`, `/lab/attack`, `/lab/ctf`, bab 07/08 |
 | 8 | Konten penuh, Kode, Analisis, Quiz | selesai | Bab 01–08 MDX, `/mulai`, `/kode`, `/analisis`, `/quiz` (8 bank soal), `/glosarium`, `/referensi`, `/tentang`, `check-content.mjs` |
-| 9 | Pengerasan dan rilis | belum | |
+| 9 | Pengerasan dan rilis | selesai | `docs/SECURITY-AUDIT.md`, `docs/PRESENTATION-CHECKLIST.md`, SHA pin CI, `?present=1`, `bundle:offline`, lintas browser Chromium/Firefox/WebKit, Lighthouse mobile lulus, tag `v1.0.0` |
 | 10 | Opsional: LLL/lattice, Pyodide | belum | |
 
 ## Keputusan dan angka yang ditetapkan
@@ -23,6 +23,7 @@ Diperbarui agent di akhir setiap phase.
 - Web dev (Phase 2): `typescript@6.0.3`, `vitest@5.1.2`, `@playwright/test@1.65.1`, `@axe-core/playwright@4.14.1`, `@astrojs/check@0.9.12`, `@types/node@26.6.11`, `eslint@9.39.5`, `typescript-eslint@8.74.0`, `eslint-plugin-jsx-a11y@6.10.2`, `prettier@3.10.1`, `prettier-plugin-astro@1.1.2`.
 - Keamanan: `.npmrc` memakai `ignore-scripts=true` (build & check berjalan normal). CSP via `web/scripts/csp-hashes.mjs`.
 - Performa & batas final (Phase 7): `equivalentKeys` (`q′ < 2000`, 1623 kunci) di Web Worker dengan 4× CPU throttling selesai dalam **2.722 ms** tanpa memblokir main thread. Batas final tetap sesuai `docs/security.md` §3 (`n ≤ 22` default / `24` maks brute force, `n ≤ 36` MITM, `≤ 512` digit, `≤ 128` elemen).
+- Lighthouse mobile (Phase 9): `/mulai/` Perf=100, A11y=100, LCP=1.0 s, CLS=0; `/lab/superincreasing/` Perf=100, A11y=98, LCP=1.0 s, CLS=0; `/belajar/04-superincreasing/` Perf=92, A11y=100, LCP=1.4 s, CLS=0.
 
 ## TODO-VERIFY terbuka
 

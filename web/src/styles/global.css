@@ -206,7 +206,7 @@ a {
   color: var(--ink);
   text-decoration: none;
   border-radius: var(--radius);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .site-nav a:hover,
@@ -246,6 +246,51 @@ main {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+.present-exit {
+  display: none;
+}
+
+html.present-mode {
+  font-size: 125%;
+  --paper: #ffffff;
+  --paper-2: #f4f2ec;
+  --ink: #0f0f0e;
+  --ink-2: #2b2b28;
+  --rule: #78746c;
+}
+
+html.present-mode .site-nav,
+html.present-mode .footer-links,
+html.present-mode .kl-breadcrumb,
+html.present-mode .kl-chapter-nav {
+  display: none;
+}
+
+html.present-mode .present-exit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--paper);
+}
+
+html.present-mode .prose {
+  max-width: 72ch;
+}
+
+html.present-mode button,
+html.present-mode .kl-btn,
+html.present-mode input,
+html.present-mode select {
+  min-height: 52px;
+  border-width: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,7 @@ Website belajar interaktif (Bahasa Indonesia) tentang **Knapsack Problem**, **Su
 
 ## Status
 
-Sedang dibangun bertahap. Lihat [`docs/STATUS.md`](docs/STATUS.md).
+Rilis **v1.0.0** — siap presentasi. Lihat [`docs/STATUS.md`](docs/STATUS.md) dan [`docs/PRESENTATION-CHECKLIST.md`](docs/PRESENTATION-CHECKLIST.md).
 
 ## Struktur
 
@@ -40,8 +40,14 @@ Dari root repo:
 
 ```powershell
 npm run check        # Python (pytest, ruff, vectors --check) + web check
-npm run check:e2e    # Playwright E2E
+npm run check:e2e    # Playwright E2E (Chromium, Firefox, WebKit)
+npm run bundle:offline # Bangun web/dist + kemas web/knapsack-lab-offline.zip
 ```
+
+### Mode Presentasi & Cadangan Offline
+
+- Tambahkan `?present=1` pada URL mana pun (mis. `/mulai/?present=1`) untuk mengaktifkan mode proyektor: font ≥ 125%, kontras tinggi tema terang, navigasi sekunder disembunyikan, dan kontrol lebih besar.
+- Untuk cadangan offline, jalankan `npm run bundle:offline` lalu ekstrak `web/knapsack-lab-offline.zip` atau jalankan `npm --prefix web run preview`. Panduan deploy Cloudflare Pages tersedia di [`docs/PRESENTATION-CHECKLIST.md`](docs/PRESENTATION-CHECKLIST.md).
 
 ### Menjalankan Python (Phase 1+)
 
@@ -57,4 +63,4 @@ python -m knapsack_lab.vectors --check
 
 ## Lisensi dan kredit
 
-TODO: lisensi kode dan konten (lihat `docs/OPEN-QUESTIONS.md`). Materi latar belakang dan model matematika: anggota kelompok. Repo Python awal: https://github.com/Ferdimaulana06/knapsack-cryptography-lab
+Hak cipta dilindungi (*All rights reserved* — belum memilih lisensi terbuka sesuai [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md)). Materi latar belakang dan model matematika: Tim Penyusun Mata Kuliah Kriptografi. Repo Python awal: https://github.com/Ferdimaulana06/knapsack-cryptography-lab
