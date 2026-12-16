@@ -19,9 +19,9 @@
     "check": "npm run typecheck && npm run lint && npm run check:banned && npm run check:content && npm run check:contrast && npm run test && npm run build"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/react": "^7.1.10",
     "astro": "^7.4.13",
     "katex": "^0.19.1",
     "react": "^19.3.1",
@@ -32,14 +32,14 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
-    "eslint": "^9.39.5",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript": "^7.0.2",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
